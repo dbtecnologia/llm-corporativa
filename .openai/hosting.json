@@ -1,12 +1,6 @@
-[eval]:1
-/hosting.json,'utf8'))
-^
-Unterminated regexp literal
-
-SyntaxError: Invalid regular expression: missing /
-    at makeContextifyScript (node:internal/vm:194:14)
-    at compileScript (node:internal/process/execution:388:10)
-    at evalTypeScript (node:internal/process/execution:260:22)
-    at node:internal/main/eval_string:71:3
-
-Node.js v24.22.3
+{
+  "project_id": "appgprj_6b168df4066c81919282f9d5f166c314",
+  "static": {
+    "directory": "dist"
+  }
+}
