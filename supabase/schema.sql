@@ -169,11 +169,19 @@ alter table public.admin_audit_log enable row level security;
 create policy "organizations read own organization" on public.organizations for select to authenticated
   using (id = (select (private.current_profile()).organization_id));
 
+-- O catálogo público contém apenas o nome da organização e das áreas.
+-- Documentos, perfis, conversas e auditoria continuam protegidos por RLS.
+create policy "public read workspace catalog" on public.organizations for select to anon
+  using (name = 'LLM Corporativa — Thiago');
+
 create policy "profiles read own organization" on public.profiles for select to authenticated
   using (organization_id = (select (private.current_profile()).organization_id));
 
 create policy "workspace members read authorized workspaces" on public.workspaces for select to authenticated
   using (private.is_workspace_member(id));
+
+create policy "public read public workspaces" on public.workspaces for select to anon
+  using (exists (select 1 from public.organizations o where o.id = organization_id and o.name = 'LLM Corporativa — Thiago'));
 
 create policy "members read authorized memberships" on public.workspace_members for select to authenticated
   using (user_id = (select auth.uid()) or private.is_workspace_member(workspace_id));
