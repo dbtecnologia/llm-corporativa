@@ -2,6 +2,7 @@
 -- Execute como migration no Supabase e revise nomes/limites antes de produção.
 
 create extension if not exists pgcrypto;
+create schema if not exists private;
 
 create type public.app_role as enum ('admin', 'manager', 'user');
 create type public.document_status as enum ('pending', 'processing', 'available', 'error', 'archived');
@@ -104,7 +105,26 @@ create table if not exists public.admin_audit_log (
   created_at timestamptz not null default now()
 );
 
-create or replace function public.current_profile()
+create index if not exists profiles_organization_id_idx on public.profiles (organization_id);
+create index if not exists workspaces_organization_id_idx on public.workspaces (organization_id);
+create index if not exists workspace_members_user_id_idx on public.workspace_members (user_id);
+create index if not exists documents_organization_id_idx on public.documents (organization_id);
+create index if not exists documents_workspace_id_idx on public.documents (workspace_id);
+create index if not exists documents_uploaded_by_idx on public.documents (uploaded_by);
+create index if not exists documents_updated_by_idx on public.documents (updated_by);
+create index if not exists document_events_document_id_idx on public.document_events (document_id);
+create index if not exists document_events_organization_id_idx on public.document_events (organization_id);
+create index if not exists document_events_actor_id_idx on public.document_events (actor_id);
+create index if not exists conversations_organization_id_idx on public.conversations (organization_id);
+create index if not exists conversations_workspace_id_idx on public.conversations (workspace_id);
+create index if not exists conversations_user_id_idx on public.conversations (user_id);
+create index if not exists messages_conversation_id_idx on public.messages (conversation_id);
+create index if not exists retrieved_sources_message_id_idx on public.retrieved_sources (message_id);
+create index if not exists retrieved_sources_document_id_idx on public.retrieved_sources (document_id);
+create index if not exists admin_audit_log_organization_id_idx on public.admin_audit_log (organization_id);
+create index if not exists admin_audit_log_actor_id_idx on public.admin_audit_log (actor_id);
+
+create or replace function private.current_profile()
 returns public.profiles
 language sql
 stable
@@ -112,7 +132,7 @@ security definer
 set search_path = public
 as $$ select p from public.profiles p where p.id = (select auth.uid()) limit 1 $$;
 
-create or replace function public.is_workspace_member(target_workspace uuid)
+create or replace function private.is_workspace_member(target_workspace uuid)
 returns boolean
 language sql
 stable
@@ -130,6 +150,12 @@ as $$
   );
 $$;
 
+revoke all on function private.current_profile() from public;
+revoke all on function private.is_workspace_member(uuid) from public;
+grant execute on function private.current_profile() to authenticated;
+grant execute on function private.is_workspace_member(uuid) to authenticated;
+
+alter table public.organizations enable row level security;
 alter table public.profiles enable row level security;
 alter table public.workspaces enable row level security;
 alter table public.workspace_members enable row level security;
@@ -140,30 +166,39 @@ alter table public.messages enable row level security;
 alter table public.retrieved_sources enable row level security;
 alter table public.admin_audit_log enable row level security;
 
+create policy "organizations read own organization" on public.organizations for select to authenticated
+  using (id = (select (private.current_profile()).organization_id));
+
 create policy "profiles read own organization" on public.profiles for select to authenticated
-  using (organization_id = (select (public.current_profile()).organization_id));
+  using (organization_id = (select (private.current_profile()).organization_id));
 
 create policy "workspace members read authorized workspaces" on public.workspaces for select to authenticated
-  using (public.is_workspace_member(id));
+  using (private.is_workspace_member(id));
+
+create policy "members read authorized memberships" on public.workspace_members for select to authenticated
+  using (user_id = (select auth.uid()) or private.is_workspace_member(workspace_id));
 
 create policy "members read authorized documents" on public.documents for select to authenticated
-  using (public.is_workspace_member(workspace_id) and deleted_at is null);
+  using (private.is_workspace_member(workspace_id) and deleted_at is null);
 
 create policy "managers create documents" on public.documents for insert to authenticated
   with check (
-    public.is_workspace_member(workspace_id)
+    private.is_workspace_member(workspace_id)
     and exists (select 1 from public.workspace_members wm where wm.workspace_id = documents.workspace_id and wm.user_id = (select auth.uid()) and wm.can_manage_documents)
   );
 
 create policy "managers update documents" on public.documents for update to authenticated
-  using (public.is_workspace_member(workspace_id))
-  with check (public.is_workspace_member(workspace_id));
+  using (private.is_workspace_member(workspace_id))
+  with check (private.is_workspace_member(workspace_id));
+
+create policy "members read document events" on public.document_events for select to authenticated
+  using (private.is_workspace_member((select d.workspace_id from public.documents d where d.id = document_id)));
 
 create policy "users read own conversations" on public.conversations for select to authenticated
-  using (user_id = (select auth.uid()) and public.is_workspace_member(workspace_id));
+  using (user_id = (select auth.uid()) and private.is_workspace_member(workspace_id));
 
 create policy "users create own conversations" on public.conversations for insert to authenticated
-  with check (user_id = (select auth.uid()) and public.is_workspace_member(workspace_id));
+  with check (user_id = (select auth.uid()) and private.is_workspace_member(workspace_id));
 
 create policy "users read messages in own conversations" on public.messages for select to authenticated
   using (exists (select 1 from public.conversations c where c.id = conversation_id and c.user_id = (select auth.uid())));
@@ -173,6 +208,12 @@ create policy "users write messages in own conversations" on public.messages for
 
 create policy "users read sources in own messages" on public.retrieved_sources for select to authenticated
   using (exists (select 1 from public.messages m join public.conversations c on c.id = m.conversation_id where m.id = message_id and c.user_id = (select auth.uid())));
+
+create policy "admins read audit log" on public.admin_audit_log for select to authenticated
+  using (
+    organization_id = (select (private.current_profile()).organization_id)
+    and (select (private.current_profile()).role) = 'admin'
+  );
 
 -- O bucket de documentos deve ser privado e ter políticas em storage.objects
 -- que validem o workspace extraído do caminho e a função is_workspace_member.
