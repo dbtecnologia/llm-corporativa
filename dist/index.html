@@ -183,6 +183,7 @@
       .row-actions button:hover { background:transparent; color:#8391a7; }
     }
     @media (max-width:720px) { .app { display:block; } .sidebar { position:fixed; inset:0 auto 0 0; width:260px; max-height:100dvh; transform:translateX(-100%); transition:transform .22s ease; z-index:7; box-shadow:20px 0 40px rgba(8,18,35,.2); } .sidebar.open { transform:none; } body.mobile-menu-open::before { content:""; position:fixed; inset:0; z-index:6; background:rgba(10,22,42,.42); } .mobile-menu { display:grid; place-items:center; width:40px; height:40px; border:1px solid var(--line); background:#fff; border-radius:9px; color:#5c708f; } .topbar { padding:env(safe-area-inset-top, 0px) 16px 0; height:calc(68px + env(safe-area-inset-top, 0px)); } .content { padding:24px 16px calc(40px + env(safe-area-inset-bottom, 0px)); } .page-head { display:block; } .page-actions { margin-top:16px; } .page-actions .primary,.page-actions .secondary { flex:1; min-height:46px; } .stats { gap:10px; } .stat { padding:14px; } .stat strong { font-size:23px; } .searchbar { min-width:0; flex:1; min-height:44px; } .toolbar .select { flex:1; min-height:44px; } .workspace-grid { grid-template-columns:1fr; } .chat-shell { grid-template-columns:1fr; min-height:0; } .chat-list { display:none; } .chat-body { padding:21px 17px; min-height:420px; } .chat-head { padding:15px 17px; } .chat-composer { position:sticky; bottom:0; background:#fff; padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px)); } .composer .primary { flex:0 0 48px; width:48px; height:48px; padding:0; } .integration { gap:14px; } h1 { font-size:25px; } }
+    .db-status { display:inline-flex; align-items:center; gap:7px; padding:8px 11px; border:1px solid #dfe8f3; border-radius:999px; color:#61738d; background:#f8fbff; font-size:11px; font-weight:700; white-space:nowrap; } .db-status::before { content:""; width:7px; height:7px; border-radius:50%; background:#f0b429; box-shadow:0 0 0 3px rgba(240,180,41,.14); } .db-status.online { color:#117a55; border-color:#cdeedc; background:#f1fbf5; } .db-status.online::before { background:#20b879; box-shadow:0 0 0 3px rgba(32,184,121,.14); } .db-status.error { color:#a94545; border-color:#f1d3d3; background:#fff7f7; } .db-status.error::before { background:#d96666; box-shadow:0 0 0 3px rgba(217,102,102,.14); } @media (max-width:720px) { .db-status { max-width:calc(100vw - 120px); overflow:hidden; text-overflow:ellipsis; } }
     .admin-shell { display:grid; gap:18px; }
     .admin-banner { background:linear-gradient(135deg,#13213a 0%,#1d3764 100%); color:#fff; border-radius:14px; padding:24px; display:flex; align-items:flex-start; justify-content:space-between; gap:18px; box-shadow:0 14px 30px rgba(19,33,58,.16); }
     .admin-banner h2 { color:#fff; font-size:20px; margin:0 0 6px; }
@@ -361,6 +362,102 @@
           document.body.classList.remove('mobile-menu-open');
         }
       });
+    })();
+  </script>
+  <script type="module">
+    (() => {
+      const SUPABASE_URL = 'https://vyqurtjjnzvqxluzafej.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xj-YcvtQR-jTmyhZ3DRWWA_AbyJyYZW';
+      const status = document.createElement('div');
+      status.id = 'dbConnectionStatus';
+      status.className = 'db-status';
+      status.textContent = 'Banco: conectando...';
+      document.querySelector('.topbar')?.appendChild(status);
+
+      const setStatus = (message, mode) => {
+        status.textContent = message;
+        status.className = `db-status ${mode || ''}`;
+      };
+      const mark = (name, index) => {
+        const colors = [
+          ['#e7f5ed', '#16845b'], ['#fff0e8', '#c66327'], ['#eeeafe', '#6954bd'],
+          ['#e6f3fb', '#2682ae'], ['#f4ebff', '#8e50b8']
+        ];
+        const initials = name.split(/\s+/).map(part => part[0]).join('').slice(0, 2).toUpperCase();
+        const el = document.createElement('span');
+        el.className = 'workspace-mark';
+        el.textContent = initials;
+        el.style.background = colors[index % colors.length][0];
+        el.style.color = colors[index % colors.length][1];
+        return el;
+      };
+      const renderWorkspaces = (workspaces) => {
+        const homeList = document.querySelector('.workspace-list');
+        if (homeList) {
+          homeList.replaceChildren(...workspaces.slice(0, 3).map((workspace, index) => {
+            const row = document.createElement('div');
+            row.className = 'workspace';
+            row.append(mark(workspace.name, index));
+            const meta = document.createElement('span');
+            meta.className = 'workspace-meta';
+            const title = document.createElement('strong');
+            title.textContent = workspace.name;
+            const detail = document.createElement('span');
+            detail.textContent = workspace.description || 'Área corporativa';
+            meta.append(title, detail);
+            row.append(meta);
+            return row;
+          }));
+        }
+        const grid = document.querySelector('#workspaces .workspace-grid');
+        if (grid) {
+          grid.replaceChildren(...workspaces.map((workspace, index) => {
+            const card = document.createElement('div');
+            card.className = 'card workspace-card';
+            card.append(mark(workspace.name, index));
+            const title = document.createElement('strong');
+            title.textContent = workspace.name;
+            const description = document.createElement('p');
+            description.textContent = workspace.description || 'Área corporativa';
+            const footer = document.createElement('footer');
+            const docs = document.createElement('span');
+            docs.textContent = 'Documentos ainda não enviados';
+            const members = document.createElement('span');
+            members.textContent = 'Acessos a configurar';
+            footer.append(docs, members);
+            card.append(title, description, footer);
+            return card;
+          }));
+        }
+        const stat = document.querySelectorAll('.stats .stat')[1]?.querySelector('strong');
+        if (stat) stat.textContent = String(workspaces.length);
+        const adminStat = document.querySelectorAll('#admin .admin-kpi')[1]?.querySelector('strong');
+        if (adminStat) adminStat.textContent = String(workspaces.length);
+      };
+
+      import('https://esm.sh/@supabase/supabase-js@2')
+        .then(({ createClient }) => createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY))
+        .then(async (client) => {
+          const { data: organization, error: organizationError } = await client
+            .from('organizations')
+            .select('id,name')
+            .eq('name', 'LLM Corporativa — Thiago')
+            .maybeSingle();
+          if (organizationError) throw organizationError;
+          if (!organization) throw new Error('Organização não encontrada');
+          const { data: workspaces, error: workspaceError } = await client
+            .from('workspaces')
+            .select('id,name,description')
+            .eq('organization_id', organization.id)
+            .order('name');
+          if (workspaceError) throw workspaceError;
+          renderWorkspaces(workspaces || []);
+          setStatus(`Banco conectado · ${(workspaces || []).length} áreas`, 'online');
+        })
+        .catch((error) => {
+          console.warn('Supabase connection failed', error);
+          setStatus('Banco: verifique a conexão', 'error');
+        });
     })();
   </script>
 </body>
