@@ -184,6 +184,7 @@
     }
     @media (max-width:720px) { .app { display:block; } .sidebar { position:fixed; inset:0 auto 0 0; width:260px; max-height:100dvh; transform:translateX(-100%); transition:transform .22s ease; z-index:7; box-shadow:20px 0 40px rgba(8,18,35,.2); } .sidebar.open { transform:none; } body.mobile-menu-open::before { content:""; position:fixed; inset:0; z-index:6; background:rgba(10,22,42,.42); } .mobile-menu { display:grid; place-items:center; width:40px; height:40px; border:1px solid var(--line); background:#fff; border-radius:9px; color:#5c708f; } .topbar { padding:env(safe-area-inset-top, 0px) 16px 0; height:calc(68px + env(safe-area-inset-top, 0px)); } .content { padding:24px 16px calc(40px + env(safe-area-inset-bottom, 0px)); } .page-head { display:block; } .page-actions { margin-top:16px; } .page-actions .primary,.page-actions .secondary { flex:1; min-height:46px; } .stats { gap:10px; } .stat { padding:14px; } .stat strong { font-size:23px; } .searchbar { min-width:0; flex:1; min-height:44px; } .toolbar .select { flex:1; min-height:44px; } .workspace-grid { grid-template-columns:1fr; } .chat-shell { grid-template-columns:1fr; min-height:0; } .chat-list { display:none; } .chat-body { padding:21px 17px; min-height:420px; } .chat-head { padding:15px 17px; } .chat-composer { position:sticky; bottom:0; background:#fff; padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px)); } .composer .primary { flex:0 0 48px; width:48px; height:48px; padding:0; } .integration { gap:14px; } h1 { font-size:25px; } }
     .db-status { display:inline-flex; align-items:center; gap:7px; padding:8px 11px; border:1px solid #dfe8f3; border-radius:999px; color:#61738d; background:#f8fbff; font-size:11px; font-weight:700; white-space:nowrap; } .db-status::before { content:""; width:7px; height:7px; border-radius:50%; background:#f0b429; box-shadow:0 0 0 3px rgba(240,180,41,.14); } .db-status.online { color:#117a55; border-color:#cdeedc; background:#f1fbf5; } .db-status.online::before { background:#20b879; box-shadow:0 0 0 3px rgba(32,184,121,.14); } .db-status.error { color:#a94545; border-color:#f1d3d3; background:#fff7f7; } .db-status.error::before { background:#d96666; box-shadow:0 0 0 3px rgba(217,102,102,.14); } @media (max-width:720px) { .db-status { max-width:calc(100vw - 120px); overflow:hidden; text-overflow:ellipsis; } }
+    .user-tools { display:flex; gap:10px; align-items:center; justify-content:space-between; margin:16px 0; flex-wrap:wrap; } .user-tools .input { min-width:220px; flex:1; } .user-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; } .user-form-grid label { display:grid; gap:6px; color:#526580; font-size:12px; font-weight:700; } .user-workspaces { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:7px; } .user-workspaces label { display:flex; align-items:center; gap:8px; padding:10px; border:1px solid var(--line); border-radius:9px; color:#526580; font-size:12px; font-weight:600; } .user-workspaces input { accent-color:var(--blue); } .user-form-error { color:#b44a4a; font-size:12px; margin-top:10px; } .row-actions button[data-user-action] { border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:11px; color:#526580; background:#fff; } @media (max-width:720px) { .user-form-grid,.user-workspaces { grid-template-columns:1fr; } .user-tools .input { min-width:100%; } }
     .admin-shell { display:grid; gap:18px; }
     .admin-banner { background:linear-gradient(135deg,#13213a 0%,#1d3764 100%); color:#fff; border-radius:14px; padding:24px; display:flex; align-items:flex-start; justify-content:space-between; gap:18px; box-shadow:0 14px 30px rgba(19,33,58,.16); }
     .admin-banner h2 { color:#fff; font-size:20px; margin:0 0 6px; }
@@ -277,7 +278,7 @@
     document.getElementById('docSearch').addEventListener('input',filterDocs);document.getElementById('areaFilter').addEventListener('change',filterDocs); function filterDocs(){const q=document.getElementById('docSearch').value.toLowerCase(),area=document.getElementById('areaFilter').value;document.querySelectorAll('#docRows tr').forEach(row=>{row.style.display=(!q||row.textContent.toLowerCase().includes(q))&&(area==='all'||row.dataset.area===area)?'':'none'})}
     document.getElementById('sendQuestion').addEventListener('click',sendQuestion); document.getElementById('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendQuestion()}}); function sendQuestion(){const input=document.getElementById('question'),value=input.value.trim();if(!value){showToast('Escreva uma pergunta antes de enviar.');return}const body=document.getElementById('chatBody');const msg=document.createElement('div');msg.className='message user';msg.innerHTML='<span class="message-avatar">MC</span><div class="bubble"></div>';msg.querySelector('.bubble').textContent=value;body.appendChild(msg);input.value='';setTimeout(()=>{const reply=document.createElement('div');reply.className='message';reply.innerHTML='<span class="message-avatar">⌁</span><div class="bubble"><strong>Consulta indisponível neste ambiente</strong><br/>A integração RAG ainda não está configurada. Não vou inventar uma resposta nem fontes. Um administrador pode habilitar o provedor em <button data-go="integration" style="border:0;background:none;color:var(--blue);padding:0;font-weight:700">Integração de IA</button>.</div>';body.appendChild(reply);reply.querySelector('[data-go]').addEventListener('click',()=>go('integration'));body.scrollTop=body.scrollHeight},450)}
     document.getElementById('newChat').addEventListener('click',()=>{document.getElementById('chatBody').innerHTML='<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3.5-.8L4 20l1.8-3.4A7.2 7.2 0 0 1 4.5 12 7.5 7.5 0 0 1 12 4.5a7.5 7.5 0 0 1 8 7Z"/></svg><strong>Nova conversa</strong><span>Selecione uma área e faça sua primeira pergunta.</span></div>';showToast('Nova conversa iniciada.')});
-    document.getElementById('saveIntegration').addEventListener('click',()=>showToast('Configuração bloqueada: defina as variáveis no servidor.')); document.getElementById('inviteBtn').addEventListener('click',()=>showToast('Convites serão habilitados quando o Supabase Auth estiver configurado.')); document.getElementById('newWorkspace').addEventListener('click',()=>showToast('Criação de áreas requer uma sessão autenticada.'));
+    document.getElementById('saveIntegration').addEventListener('click',()=>showToast('Configuração bloqueada: defina as variáveis no servidor.')); document.getElementById('newWorkspace').addEventListener('click',()=>showToast('Criação de áreas requer uma sessão autenticada.'));
   </script>
   <script>
     (() => {
@@ -392,6 +393,7 @@
         return el;
       };
       const renderWorkspaces = (workspaces) => {
+        window.llmWorkspaces = workspaces;
         const homeList = document.querySelector('.workspace-list');
         if (homeList) {
           homeList.replaceChildren(...workspaces.slice(0, 3).map((workspace, index) => {
@@ -436,7 +438,12 @@
       };
 
       import('https://esm.sh/@supabase/supabase-js@2')
-        .then(({ createClient }) => createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY))
+        .then(({ createClient }) => {
+          const client = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+          window.llmSupabaseClient = client;
+          window.dispatchEvent(new Event('supabase-ready'));
+          return client;
+        })
         .then(async (client) => {
           const { data: organization, error: organizationError } = await client
             .from('organizations')
@@ -458,6 +465,152 @@
           console.warn('Supabase connection failed', error);
           setStatus('Banco: verifique a conexão', 'error');
         });
+    })();
+  </script>
+  <script>
+    (() => {
+      const usersView = document.getElementById('users');
+      const userTable = usersView?.querySelector('table');
+      const inviteButton = document.getElementById('inviteBtn');
+      if (!usersView || !userTable || !inviteButton) return;
+
+      const SUPABASE_URL = 'https://vyqurtjjnzvqxluzafej.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xj-YcvtQR-jTmyhZ3DRWWA_AbyJyYZW';
+      const apiUrl = `${SUPABASE_URL}/functions/v1/admin-users`;
+      const notice = usersView.querySelector('.notice span');
+      const roleLabels = { admin: 'Administrador', manager: 'Gestor', user: 'Usuário' };
+      let editingUser = null;
+
+      const modal = document.createElement('div');
+      modal.className = 'modal-backdrop';
+      modal.id = 'userModalBackdrop';
+      modal.innerHTML = `
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+          <div class="modal-head"><h2 id="userModalTitle">Convidar usuário</h2><button type="button" id="closeUserModal" aria-label="Fechar">✕</button></div>
+          <p class="sub" id="userModalIntro">Envie um convite e defina o primeiro nível de acesso.</p>
+          <form id="userForm">
+            <div class="user-form-grid">
+              <label>Nome completo<input class="input" id="userFullName" required placeholder="Ex.: Ana Souza" /></label>
+              <label>E-mail corporativo<input class="input" id="userEmail" type="email" required placeholder="ana@empresa.com" /></label>
+              <label>Perfil<select class="select" id="userRole"><option value="user">Usuário</option><option value="manager">Gestor</option><option value="admin">Administrador</option></select></label>
+              <label class="user-active-field">Status<select class="select" id="userActive"><option value="true">Ativo</option><option value="false">Desativado</option></select></label>
+            </div>
+            <label style="display:block;margin-top:15px;color:#526580;font-size:12px;font-weight:700">Áreas autorizadas</label>
+            <div class="user-workspaces" id="userWorkspaceChoices"></div>
+            <label style="display:flex;align-items:center;gap:8px;margin-top:14px;color:#526580;font-size:12px;font-weight:700"><input type="checkbox" id="userCanManage" /> Pode gerenciar documentos</label>
+            <div class="user-form-error" id="userFormError" hidden></div>
+            <div class="modal-actions"><button type="button" class="secondary" id="cancelUserModal">Cancelar</button><button type="submit" class="primary" id="saveUser">Enviar convite</button></div>
+          </form>
+        </div>`;
+      document.body.append(modal);
+
+      const show = (message, mode = '') => {
+        if (typeof showToast === 'function') showToast(message);
+        if (mode === 'error' && notice) notice.textContent = message;
+      };
+      const closeModal = () => { modal.classList.remove('open'); editingUser = null; };
+      const workspaces = () => window.llmWorkspaces || [
+        { id: 'financeiro', name: 'Financeiro' }, { id: 'rh', name: 'Recursos Humanos' },
+        { id: 'operacoes', name: 'Operações' }, { id: 'juridico', name: 'Jurídico' }, { id: 'comercial', name: 'Comercial' }
+      ];
+      const renderWorkspaceChoices = (selected = []) => {
+        const selectedIds = new Set(selected.map((item) => item.id || item));
+        document.getElementById('userWorkspaceChoices').replaceChildren(...workspaces().map((workspace) => {
+          const label = document.createElement('label');
+          const input = document.createElement('input');
+          input.type = 'checkbox'; input.value = workspace.id; input.checked = selectedIds.has(workspace.id);
+          label.append(input, document.createTextNode(workspace.name));
+          return label;
+        }));
+      };
+      const openModal = (user = null) => {
+        editingUser = user;
+        const editing = Boolean(user);
+        document.getElementById('userModalTitle').textContent = editing ? 'Editar usuário' : 'Convidar usuário';
+        document.getElementById('userModalIntro').textContent = editing ? 'Atualize o perfil e as áreas autorizadas deste usuário.' : 'Envie um convite e defina o primeiro nível de acesso.';
+        document.getElementById('userFullName').value = user?.full_name || '';
+        document.getElementById('userEmail').value = user?.email || '';
+        document.getElementById('userEmail').disabled = editing;
+        document.getElementById('userRole').value = user?.role || 'user';
+        document.getElementById('userActive').value = user?.status === 'inactive' ? 'false' : 'true';
+        document.getElementById('userCanManage').checked = Boolean(user?.workspaces?.some((workspace) => workspace.can_manage_documents));
+        document.getElementById('saveUser').textContent = editing ? 'Salvar alterações' : 'Enviar convite';
+        renderWorkspaceChoices(user?.workspaces || []);
+        document.getElementById('userFormError').hidden = true;
+        modal.classList.add('open');
+        document.getElementById('userFullName').focus();
+      };
+      inviteButton.addEventListener('click', () => openModal());
+      document.getElementById('closeUserModal').addEventListener('click', closeModal);
+      document.getElementById('cancelUserModal').addEventListener('click', closeModal);
+      modal.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
+
+      const renderUsers = (users) => {
+        const tbody = userTable.querySelector('tbody');
+        tbody.replaceChildren(...users.map((user) => {
+          const row = document.createElement('tr');
+          const initials = user.full_name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+          row.innerHTML = `<td><div class="doc-name"><span class="avatar">${initials}</span><span><strong></strong><span></span></span></div></td><td><span class="tag blue"></span></td><td></td><td>${user.last_sign_in_at ? 'Último acesso registrado' : 'Convite pendente'}</td><td><span class="tag ${user.status === 'inactive' ? 'amber' : 'green'}">${user.status === 'inactive' ? 'Desativado' : 'Ativo'}</span></td><td><div class="row-actions"><button type="button" data-user-action="edit">Editar</button><button type="button" data-user-action="toggle">${user.status === 'inactive' ? 'Ativar' : 'Desativar'}</button></div></td>`;
+          row.querySelector('strong').textContent = user.full_name;
+          row.querySelector('.doc-name span span').textContent = user.email || 'E-mail não informado';
+          row.querySelector('.tag.blue').textContent = roleLabels[user.role] || user.role;
+          row.children[2].textContent = user.workspaces?.map((workspace) => workspace.name).join(', ') || 'Nenhuma área';
+          row.dataset.user = JSON.stringify(user);
+          return row;
+        }));
+      };
+
+      userTable.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-user-action]');
+        const row = event.target.closest('tr');
+        if (!button || !row) return;
+        if (button.dataset.userAction === 'demo-edit') return show('Entre com um administrador para editar usuários reais.', 'error');
+        const user = JSON.parse(row.dataset.user || '{}');
+        if (button.dataset.userAction === 'edit') openModal(user);
+        if (button.dataset.userAction === 'toggle') updateUser({ ...user, active: user.status === 'inactive' });
+      });
+
+      const updateUser = async (user) => {
+        const client = window.llmSupabaseClient;
+        const { data: { session } = {} } = client ? await client.auth.getSession() : {};
+        if (!session) return show('Entre com um administrador para alterar usuários.', 'error');
+        const response = await fetch(apiUrl, { method: 'PATCH', headers: { Authorization: `Bearer ${session.access_token}`, apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ id: user.id, active: user.active }) });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) return show(body.error || 'Não foi possível atualizar o status.', 'error');
+        show('Status do usuário atualizado.'); loadUsers();
+      };
+
+      document.getElementById('userForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const errorBox = document.getElementById('userFormError');
+        const client = window.llmSupabaseClient;
+        const { data: { session } = {} } = client ? await client.auth.getSession() : {};
+        if (!session) { errorBox.textContent = 'Entre com um administrador para cadastrar ou editar usuários.'; errorBox.hidden = false; return; }
+        const payload = { full_name: document.getElementById('userFullName').value.trim(), role: document.getElementById('userRole').value, active: document.getElementById('userActive').value === 'true', can_manage_documents: document.getElementById('userCanManage').checked, workspace_ids: [...document.querySelectorAll('#userWorkspaceChoices input:checked')].map((input) => input.value) };
+        if (!editingUser) payload.email = document.getElementById('userEmail').value.trim();
+        const response = await fetch(apiUrl, { method: editingUser ? 'PATCH' : 'POST', headers: { Authorization: `Bearer ${session.access_token}`, apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(editingUser ? { ...payload, id: editingUser.id } : payload) });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) { errorBox.textContent = body.error || 'Não foi possível salvar o usuário.'; errorBox.hidden = false; return; }
+        closeModal(); show(body.message || 'Usuário salvo.'); loadUsers();
+      });
+
+      async function loadUsers() {
+        const client = window.llmSupabaseClient;
+        if (!client) return;
+        const { data: { session } = {} } = await client.auth.getSession();
+        if (!session) { if (notice) notice.textContent = 'Gestão protegida: entre com uma conta administradora para cadastrar, editar e desativar usuários.'; return; }
+        const response = await fetch(apiUrl, { headers: { Authorization: `Bearer ${session.access_token}`, apikey: SUPABASE_PUBLISHABLE_KEY } });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) { if (notice) notice.textContent = body.error || 'Não foi possível carregar os usuários.'; return; }
+        renderUsers(body.users || []);
+        if (notice) notice.textContent = 'Os usuários são gerenciados no Supabase Auth e suas permissões são aplicadas pelo banco.';
+      }
+      userTable.querySelectorAll('tbody tr .row-actions button').forEach((button) => {
+        button.textContent = 'Editar';
+        button.dataset.userAction = 'demo-edit';
+      });
+      window.addEventListener('supabase-ready', loadUsers);
+      loadUsers();
     })();
   </script>
 </body>
