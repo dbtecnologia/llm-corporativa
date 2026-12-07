@@ -1,12 +1,382 @@
-[eval]:1
-process.stdout.write(require('fs').readFileSync(
-                                                
-Expression expected
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f8fb" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13213a" />
+  <title>LLM Corporativa · Console</title>
+  <style>
+    :root { --bg:#f6f8fb; --panel:#ffffff; --ink:#17253d; --muted:#71809a; --line:#e6ebf2; --blue:#1c56d8; --blue-2:#eaf0ff; --navy:#13213a; --green:#16845b; --green-bg:#e9f8f0; --amber:#a46613; --amber-bg:#fff4de; --red:#bd3c4b; --red-bg:#fff0f1; --shadow:0 16px 40px rgba(25,43,75,.08); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-width:320px; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); font-size:16px; }
+    button, input, select, textarea { font:inherit; }
+    button { cursor:pointer; }
+    .app { min-height:100vh; display:flex; }
+    .sidebar { width:255px; flex:0 0 255px; background:var(--navy); color:#dce6f8; padding:22px 16px; display:flex; flex-direction:column; }
+    .brand { display:flex; align-items:center; gap:11px; color:white; font-weight:750; letter-spacing:-.02em; padding:4px 10px 28px; }
+    .brand-mark { width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:linear-gradient(135deg,#4b7df5,#63c8ed); box-shadow:0 7px 18px rgba(70,135,255,.3); }
+    .brand-mark svg { width:21px; height:21px; }
+    .brand small { display:block; color:#91a5c5; font-size:11px; font-weight:500; letter-spacing:.04em; margin-top:2px; }
+    .nav-label { color:#7185a7; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.12em; padding:14px 10px 8px; }
+    .nav { display:grid; gap:4px; }
+    .nav button { border:0; background:transparent; color:#b8c7df; display:flex; align-items:center; gap:12px; padding:11px 12px; border-radius:10px; text-align:left; font-size:14px; transition:.18s ease; }
+    .nav button:hover { background:#1b2d4d; color:#fff; }
+    .nav button.active { background:#284477; color:#fff; box-shadow:inset 3px 0 0 #66b7ee; }
+    .nav svg { width:18px; height:18px; opacity:.9; }
+    .sidebar-foot { margin-top:auto; border-top:1px solid rgba(255,255,255,.1); padding:16px 10px 2px; }
+    .user-chip { display:flex; align-items:center; gap:10px; color:#e7efff; font-size:13px; }
+    .avatar { width:32px; height:32px; border-radius:50%; display:grid; place-items:center; background:#d9e6ff; color:#2652aa; font-size:12px; font-weight:800; }
+    .user-chip small { color:#8fa3c3; display:block; font-size:11px; margin-top:2px; }
+    .main { min-width:0; flex:1; }
+    .topbar { height:76px; background:rgba(255,255,255,.88); border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 34px; position:sticky; top:0; z-index:4; backdrop-filter:blur(15px); }
+    .mobile-menu { display:none; }
+    .crumb { color:var(--muted); font-size:13px; }
+    .crumb strong { color:var(--ink); font-weight:700; }
+    .top-actions { display:flex; align-items:center; gap:11px; }
+    .icon-btn { width:36px; height:36px; border:1px solid var(--line); background:#fff; color:#667692; border-radius:9px; display:grid; place-items:center; }
+    .icon-btn:hover { color:var(--blue); border-color:#b9caf2; background:#f8faff; }
+    .icon-btn svg { width:17px; height:17px; }
+    .content { padding:30px 34px 50px; max-width:1400px; margin:0 auto; }
+    .view { display:none; animation:rise .25s ease both; }
+    .view.active { display:block; }
+    @keyframes rise { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:none; } }
+    .eyebrow { color:var(--blue); font-size:12px; text-transform:uppercase; letter-spacing:.12em; font-weight:800; }
+    h1 { font-size:28px; line-height:1.18; letter-spacing:-.04em; margin:7px 0 7px; }
+    h2 { font-size:18px; letter-spacing:-.02em; margin:0; }
+    h3 { font-size:15px; margin:0; }
+    .sub { color:var(--muted); margin:0; font-size:14px; line-height:1.55; }
+    .page-head { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; margin-bottom:25px; }
+    .page-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .primary, .secondary, .danger { border:0; border-radius:9px; padding:11px 15px; font-size:14px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:.18s ease; }
+    .primary { color:#fff; background:var(--blue); box-shadow:0 6px 15px rgba(28,86,216,.2); }
+    .primary:hover { background:#164bbf; transform:translateY(-1px); }
+    .secondary { color:#365075; background:#fff; border:1px solid var(--line); }
+    .secondary:hover { border-color:#b9caf2; color:var(--blue); }
+    .danger { color:var(--red); background:var(--red-bg); }
+    .btn-icon { width:16px; height:16px; }
+    .notice { background:#f0f5ff; border:1px solid #cfe0ff; color:#38568d; border-radius:11px; padding:12px 14px; display:flex; gap:10px; align-items:flex-start; font-size:13px; line-height:1.45; margin-bottom:22px; }
+    .notice svg { flex:0 0 17px; margin-top:1px; color:var(--blue); }
+    .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; margin-bottom:24px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:13px; box-shadow:0 5px 18px rgba(28,51,87,.025); }
+    .stat { padding:18px 19px; min-height:112px; }
+    .stat-top { display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--muted); font-size:13px; }
+    .stat-icon { width:32px; height:32px; border-radius:9px; display:grid; place-items:center; color:var(--blue); background:var(--blue-2); }
+    .stat-icon svg { width:17px; height:17px; }
+    .stat strong { display:block; font-size:27px; letter-spacing:-.05em; margin-top:11px; }
+    .stat-foot { color:var(--muted); font-size:12px; margin-top:3px; }
+    .stat-foot em { color:var(--green); font-style:normal; font-weight:700; }
+    .two-col { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(300px,.8fr); gap:18px; }
+    .section-card { padding:20px; }
+    .section-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+    .section-head a { color:var(--blue); font-size:13px; font-weight:700; text-decoration:none; }
+    .activity { display:grid; gap:15px; }
+    .activity-row { display:flex; align-items:flex-start; gap:12px; }
+    .activity-dot { width:30px; height:30px; border-radius:9px; background:#f0f4fa; display:grid; place-items:center; color:#6680aa; flex:0 0 30px; }
+    .activity-dot svg { width:15px; height:15px; }
+    .activity-row p { margin:0; font-size:13px; line-height:1.4; }
+    .activity-row small { display:block; color:var(--muted); margin-top:3px; font-size:11px; }
+    .workspace-list { display:grid; gap:10px; }
+    .workspace { border:1px solid var(--line); border-radius:10px; padding:13px; display:flex; align-items:center; gap:11px; }
+    .workspace-mark { width:34px; height:34px; border-radius:9px; display:grid; place-items:center; font-size:12px; font-weight:800; }
+    .workspace-meta { min-width:0; flex:1; }
+    .workspace-meta strong { display:block; font-size:13px; }
+    .workspace-meta span { display:block; color:var(--muted); font-size:11px; margin-top:3px; }
+    .chev { color:#a3b0c4; }
+    .chev svg { width:16px; height:16px; }
+    .searchbar { display:flex; align-items:center; gap:9px; background:#fff; border:1px solid var(--line); border-radius:9px; height:40px; padding:0 12px; min-width:240px; }
+    .searchbar svg { width:16px; color:#90a0b9; }
+    .searchbar input { border:0; outline:0; min-width:0; width:100%; color:var(--ink); }
+    .searchbar input::placeholder { color:#9ca9bb; }
+    .toolbar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:16px; }
+    .select { height:40px; border:1px solid var(--line); border-radius:9px; background:#fff; padding:0 32px 0 12px; color:#526581; appearance:none; background-image:linear-gradient(45deg,transparent 50%,#8fa0b8 50%),linear-gradient(135deg,#8fa0b8 50%,transparent 50%); background-position:calc(100% - 15px) 17px,calc(100% - 11px) 17px; background-size:4px 4px; background-repeat:no-repeat; }
+    .table-wrap { overflow:auto; }
+    table { width:100%; border-collapse:collapse; min-width:710px; }
+    th { text-align:left; color:#8a99ae; font-size:11px; text-transform:uppercase; letter-spacing:.08em; font-weight:800; padding:12px 16px; border-bottom:1px solid var(--line); white-space:nowrap; }
+    td { padding:15px 16px; border-bottom:1px solid #edf0f5; font-size:13px; color:#455977; vertical-align:middle; }
+    tr:last-child td { border-bottom:0; }
+    .doc-name { display:flex; align-items:center; gap:10px; min-width:230px; }
+    .file-icon { width:32px; height:36px; border-radius:7px; background:#eef3ff; color:#3564d0; display:grid; place-items:center; flex:0 0 32px; }
+    .file-icon svg { width:17px; height:17px; }
+    .doc-name strong { display:block; color:var(--ink); font-size:13px; }
+    .doc-name span { display:block; color:var(--muted); font-size:11px; margin-top:3px; }
+    .tag { display:inline-flex; align-items:center; padding:5px 8px; border-radius:6px; font-size:11px; font-weight:750; }
+    .tag.green { color:var(--green); background:var(--green-bg); } .tag.amber { color:var(--amber); background:var(--amber-bg); } .tag.red { color:var(--red); background:var(--red-bg); } .tag.blue { color:#2e5bbd; background:#edf2ff; }
+    .row-actions { display:flex; gap:4px; }
+    .row-actions button { border:0; background:transparent; color:#8391a7; padding:5px; border-radius:6px; }
+    .row-actions button:hover { background:#f1f4f8; color:var(--blue); }
+    .row-actions svg { width:16px; height:16px; }
+    .empty { border:1px dashed #cbd5e5; border-radius:12px; padding:38px 20px; text-align:center; color:var(--muted); }
+    .empty svg { width:28px; height:28px; color:#94a6c4; margin-bottom:10px; }
+    .empty strong { display:block; color:#445876; margin-bottom:5px; }
+    .workspace-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+    .workspace-card { padding:18px; min-height:175px; }
+    .workspace-card .workspace-mark { margin-bottom:18px; }
+    .workspace-card strong { display:block; font-size:16px; }
+    .workspace-card p { color:var(--muted); font-size:13px; line-height:1.45; margin:7px 0 15px; }
+    .workspace-card footer { display:flex; justify-content:space-between; color:#8190a7; font-size:11px; border-top:1px solid #edf0f5; padding-top:12px; }
+    .chat-shell { display:grid; grid-template-columns:255px minmax(0,1fr); gap:17px; min-height:590px; }
+    .chat-list { padding:12px; }
+    .chat-list-head { display:flex; justify-content:space-between; align-items:center; padding:8px 6px 12px; }
+    .chat-list-head strong { font-size:13px; }
+    .chat-item { padding:11px 10px; border-radius:8px; margin-bottom:4px; cursor:pointer; }
+    .chat-item:hover, .chat-item.active { background:#f0f4fb; }
+    .chat-item strong { display:block; font-size:12px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+    .chat-item span { color:var(--muted); display:block; font-size:11px; margin-top:4px; }
+    .chat-panel { display:flex; flex-direction:column; overflow:hidden; }
+    .chat-head { padding:18px 22px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .chat-head strong { font-size:14px; }
+    .chat-head small { display:block; color:var(--muted); font-size:11px; margin-top:4px; }
+    .chat-body { flex:1; padding:28px 30px; display:flex; flex-direction:column; gap:22px; }
+    .message { max-width:680px; display:flex; gap:11px; align-items:flex-start; }
+    .message.user { margin-left:auto; flex-direction:row-reverse; }
+    .message-avatar { width:29px; height:29px; display:grid; place-items:center; border-radius:9px; flex:0 0 29px; background:#e9f0ff; color:var(--blue); }
+    .message.user .message-avatar { background:#dbe8ff; color:#2751aa; }
+    .message-avatar svg { width:15px; height:15px; }
+    .bubble { background:#f3f6fa; border-radius:3px 12px 12px 12px; padding:12px 14px; color:#445977; font-size:13px; line-height:1.55; }
+    .message.user .bubble { background:#eaf0ff; color:#2f4d84; border-radius:12px 3px 12px 12px; }
+    .sources { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+    .source { border:1px solid #d9e3f4; background:#fff; border-radius:6px; padding:6px 8px; color:#5470a4; font-size:11px; }
+    .chat-composer { border-top:1px solid var(--line); padding:16px 20px 20px; }
+    .composer-note { color:#8b99ad; font-size:11px; margin:0 0 9px 3px; }
+    .composer { display:flex; gap:10px; align-items:flex-end; }
+    textarea { resize:none; width:100%; border:1px solid #d6deeb; border-radius:9px; padding:11px 13px; outline:0; min-height:48px; max-height:100px; color:var(--ink); }
+    textarea:focus, .searchbar:focus-within { border-color:#9eb7ed; box-shadow:0 0 0 3px #edf2ff; }
+    .integration { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .form-card { padding:21px; }
+    .form-card label { display:block; color:#61738f; font-size:12px; font-weight:700; margin:17px 0 7px; }
+    .form-card label:first-of-type { margin-top:20px; }
+    .input { width:100%; border:1px solid var(--line); border-radius:8px; padding:10px 12px; color:var(--ink); outline:0; background:#fff; }
+    .input:focus { border-color:#9eb7ed; box-shadow:0 0 0 3px #edf2ff; }
+    .pending { border:1px solid #f1d49a; background:#fffaf0; color:#87632c; border-radius:10px; padding:14px; line-height:1.5; font-size:13px; }
+    .pending strong { display:block; color:#704b14; margin-bottom:4px; }
+    .check-list { display:grid; gap:12px; margin:20px 0; }
+    .check { display:flex; gap:10px; align-items:flex-start; color:#546784; font-size:13px; line-height:1.45; }
+    .check svg { color:var(--green); flex:0 0 16px; margin-top:2px; }
+    .modal-backdrop { display:none; position:fixed; inset:0; background:rgba(11,23,44,.45); z-index:8; padding:20px; align-items:center; justify-content:center; }
+    .modal-backdrop.open { display:flex; }
+    .modal { width:min(510px,100%); background:#fff; border-radius:14px; box-shadow:0 22px 70px rgba(9,20,43,.24); padding:22px; }
+    .modal-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .modal-head button { border:0; background:none; color:#8290a6; }
+    .modal form { display:grid; gap:13px; }
+    .modal label { color:#5c6f8a; font-size:12px; font-weight:700; }
+    .modal input, .modal select { width:100%; margin-top:6px; }
+    .modal-actions { display:flex; justify-content:flex-end; gap:9px; margin-top:8px; }
+    .toast { position:fixed; right:24px; bottom:24px; z-index:10; background:#182841; color:#fff; border-radius:9px; padding:12px 15px; font-size:13px; box-shadow:var(--shadow); transform:translateY(15px); opacity:0; pointer-events:none; transition:.2s ease; }
+    .toast.show { transform:none; opacity:1; }
+    @media (max-width:980px) { .sidebar { width:220px; flex-basis:220px; } .topbar,.content { padding-left:22px; padding-right:22px; } .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .two-col,.integration { grid-template-columns:1fr; } .workspace-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
+    body { overscroll-behavior: none; }
+    .app { min-height:100vh; min-height:100dvh; }
+    .sidebar { min-height:100vh; min-height:100dvh; overflow-y:auto; overscroll-behavior:contain; padding-top:calc(22px + env(safe-area-inset-top, 0px)); padding-bottom:calc(22px + env(safe-area-inset-bottom, 0px)); }
+    .topbar { padding-top:env(safe-area-inset-top, 0px); }
+    .content { padding-bottom:calc(50px + env(safe-area-inset-bottom, 0px)); }
+    input, textarea, select { font-size:16px; }
+    button, a, [role="button"], .workspace, .chat-item, .row-actions button { touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+    button:active, .nav button:active, .workspace:active, .chat-item:active { transform:scale(.98); }
+    @media (hover:none), (pointer:coarse) {
+      .primary:hover { background:var(--blue); transform:none; }
+      .secondary:hover { border-color:var(--line); color:#365075; }
+      .icon-btn:hover { color:#667692; border-color:var(--line); background:#fff; }
+      .nav button:hover { background:transparent; color:#b8c7df; }
+      .nav button.active:hover { background:#284477; color:#fff; }
+      .row-actions button:hover { background:transparent; color:#8391a7; }
+    }
+    @media (max-width:720px) { .app { display:block; } .sidebar { position:fixed; inset:0 auto 0 0; width:260px; max-height:100dvh; transform:translateX(-100%); transition:transform .22s ease; z-index:7; box-shadow:20px 0 40px rgba(8,18,35,.2); } .sidebar.open { transform:none; } body.mobile-menu-open::before { content:""; position:fixed; inset:0; z-index:6; background:rgba(10,22,42,.42); } .mobile-menu { display:grid; place-items:center; width:40px; height:40px; border:1px solid var(--line); background:#fff; border-radius:9px; color:#5c708f; } .topbar { padding:env(safe-area-inset-top, 0px) 16px 0; height:calc(68px + env(safe-area-inset-top, 0px)); } .content { padding:24px 16px calc(40px + env(safe-area-inset-bottom, 0px)); } .page-head { display:block; } .page-actions { margin-top:16px; } .page-actions .primary,.page-actions .secondary { flex:1; min-height:46px; } .stats { gap:10px; } .stat { padding:14px; } .stat strong { font-size:23px; } .searchbar { min-width:0; flex:1; min-height:44px; } .toolbar .select { flex:1; min-height:44px; } .workspace-grid { grid-template-columns:1fr; } .chat-shell { grid-template-columns:1fr; min-height:0; } .chat-list { display:none; } .chat-body { padding:21px 17px; min-height:420px; } .chat-head { padding:15px 17px; } .chat-composer { position:sticky; bottom:0; background:#fff; padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px)); } .composer .primary { flex:0 0 48px; width:48px; height:48px; padding:0; } .integration { gap:14px; } h1 { font-size:25px; } }
+    .admin-shell { display:grid; gap:18px; }
+    .admin-banner { background:linear-gradient(135deg,#13213a 0%,#1d3764 100%); color:#fff; border-radius:14px; padding:24px; display:flex; align-items:flex-start; justify-content:space-between; gap:18px; box-shadow:0 14px 30px rgba(19,33,58,.16); }
+    .admin-banner h2 { color:#fff; font-size:20px; margin:0 0 6px; }
+    .admin-banner p { color:#b8c8e3; font-size:13px; margin:0; max-width:620px; line-height:1.5; }
+    .admin-banner .tag { background:rgba(255,255,255,.12); color:#dfeaff; border:1px solid rgba(255,255,255,.18); white-space:nowrap; }
+    .admin-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    .admin-kpi { padding:17px 18px; }
+    .admin-kpi span { color:var(--muted); font-size:12px; }
+    .admin-kpi strong { display:block; font-size:25px; letter-spacing:-.04em; margin-top:9px; }
+    .admin-kpi small { display:block; color:#7e8ea7; font-size:11px; margin-top:3px; }
+    .admin-layout { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr); gap:18px; }
+    .admin-panel { padding:20px; }
+    .admin-panel h2 { margin-bottom:5px; }
+    .admin-panel > .sub { margin-bottom:18px; }
+    .admin-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .admin-action { border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); text-align:left; padding:14px; display:flex; gap:11px; align-items:flex-start; }
+    .admin-action:hover { border-color:#b9caf2; background:#f8faff; }
+    .admin-action:active { transform:scale(.98); }
+    .admin-action-icon { width:32px; height:32px; border-radius:8px; background:var(--blue-2); color:var(--blue); display:grid; place-items:center; flex:0 0 32px; }
+    .admin-action-icon svg { width:16px; height:16px; }
+    .admin-action strong { display:block; font-size:13px; }
+    .admin-action span { display:block; color:var(--muted); font-size:11px; line-height:1.35; margin-top:4px; }
+    .admin-list { display:grid; gap:12px; }
+    .admin-list-row { display:flex; align-items:center; gap:10px; font-size:13px; }
+    .admin-list-row > div:nth-child(2) { flex:1; min-width:0; }
+    .admin-list-row strong { display:block; font-size:12px; }
+    .admin-list-row small { display:block; color:var(--muted); margin-top:3px; font-size:11px; }
+    .admin-list-row time { color:#8b99ad; font-size:11px; white-space:nowrap; }
+    .admin-permissions { display:grid; gap:8px; margin-top:16px; }
+    .admin-permission { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 12px; border-radius:8px; background:#f7f9fc; color:#536783; font-size:12px; }
+    .admin-permission strong { color:var(--ink); font-size:12px; }
+    .admin-toggle { width:34px; height:20px; border-radius:12px; background:#b9c5d7; position:relative; flex:0 0 34px; }
+    .admin-toggle::after { content:""; width:16px; height:16px; border-radius:50%; position:absolute; top:2px; left:2px; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.18); }
+    .admin-toggle.on { background:var(--green); }
+    .admin-toggle.on::after { left:16px; }
+    @media (max-width:980px) { .admin-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .admin-layout { grid-template-columns:1fr; } }
+    @media (max-width:720px) { .admin-banner { display:block; padding:18px; } .admin-banner .tag { display:inline-flex; margin-top:15px; } .admin-kpis { gap:10px; } .admin-kpi { padding:14px; } .admin-kpi strong { font-size:22px; } .admin-layout { gap:14px; } .admin-panel { padding:16px; } .admin-actions { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17.5a6 6 0 1 1 9.5-7.3A4.5 4.5 0 0 1 17 19H8.5a3.5 3.5 0 0 1-1.5-1.5Z"/><path d="M12 8.5v6M9 11.5h6"/></svg></span><span>LLM Corporativa<small>Workspace seguro</small></span></div>
+      <div class="nav-label">Principal</div>
+      <nav class="nav" aria-label="Navegação principal">
+        <button class="active" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 10 8-6 8 6v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9Z"/><path d="M9 20v-6h6v6"/></svg>Visão geral</button>
+        <button data-view="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3.5-.8L4 20l1.8-3.4A7.2 7.2 0 0 1 4.5 12 7.5 7.5 0 0 1 12 4.5a7.5 7.5 0 0 1 8 7Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>Conversar com a IA</button>
+        <button data-view="documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Documentos<span class="nav-count">12</span></button>
+        <button data-view="workspaces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Áreas de trabalho</button>
+      </nav>
+      <div class="nav-label">Administração</div>
+      <nav class="nav">
+        <button data-view="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 11a2.5 2.5 0 1 0 0-5M16 14.5a4.6 4.6 0 0 1 4.5 4.5"/></svg>Usuários e permissões</button>
+        <button data-view="integration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 12a4 4 0 0 1 4-4h3a4 4 0 0 1 0 8h-3"/><path d="M16 12a4 4 0 0 1-4 4H9a4 4 0 0 1 0-8h3"/></svg>Integração de IA</button>
+      </nav>
+      <div class="sidebar-foot"><div class="user-chip"><span class="avatar">MC</span><span>Marina Costa<small>Administrador</small></span></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="crumb">Workspace / <strong id="crumbTitle">Visão geral</strong></div></div><div class="top-actions"><button class="icon-btn" aria-label="Notificações" title="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></button><span class="avatar">MC</span></div></header>
+      <div class="content">
+        <section class="view active" id="home">
+          <div class="page-head"><div><div class="eyebrow">Segunda-feira, 07 de dezembro de 2026</div><h1>Bom dia, Marina</h1><p class="sub">Aqui está o resumo do seu workspace hoje.</p></div><div class="page-actions"><button class="secondary" data-go="documents"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>Adicionar documento</button><button class="primary" data-go="chat"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3.5-.8L4 20l1.8-3.4A7.2 7.2 0 0 1 4.5 12 7.5 7.5 0 0 1 12 4.5a7.5 7.5 0 0 1 8 7Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>Nova conversa</button></div></div>
+          <div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></svg><span><strong>Ambiente de demonstração.</strong> Os dados exibidos são exemplos locais. Conecte o Supabase e o provedor RAG para habilitar dados reais e respostas baseadas nos documentos autorizados.</span></div>
+          <div class="stats"><div class="card stat"><div class="stat-top"><span>Documentos disponíveis</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span></div><strong>12</strong><div class="stat-foot"><em>+2</em> neste mês</div></div><div class="card stat"><div class="stat-top"><span>Áreas de trabalho</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span></div><strong>5</strong><div class="stat-foot">Todas com acesso ativo</div></div><div class="card stat"><div class="stat-top"><span>Consultas este mês</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5M4 19h16M8 16v-4M12 16V8M16 16v-7"/></svg></span></div><strong>84</strong><div class="stat-foot"><em>+18%</em> vs. mês anterior</div></div><div class="card stat"><div class="stat-top"><span>Integração RAG</span><span class="stat-icon" style="color:var(--amber);background:var(--amber-bg)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span></div><strong style="font-size:20px;margin-top:15px">Pendente</strong><div class="stat-foot">Configure para ativar consultas</div></div></div>
+          <div class="two-col"><div class="card section-card"><div class="section-head"><h2>Atividade recente</h2><a href="#" data-go="documents">Ver tudo</a></div><div class="activity"><div class="activity-row"><span class="activity-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><div><p><strong>Relatório de resultados Q3.pdf</strong> foi adicionado em Financeiro</p><small>Hoje, 09:42 · Marina Costa</small></div></div><div class="activity-row"><span class="activity-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span><div><p>Novo membro adicionado à área <strong>Operações</strong></p><small>Ontem, 16:18 · Rafael Mendes</small></div></div><div class="activity-row"><span class="activity-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3.5-.8L4 20l1.8-3.4A7.2 7.2 0 0 1 4.5 12 7.5 7.5 0 0 1 12 4.5a7.5 7.5 0 0 1 8 7Z"/></svg></span><div><p>Consulta realizada em <strong>Recursos Humanos</strong></p><small>Ontem, 14:03 · Você</small></div></div></div></div><div class="card section-card"><div class="section-head"><h2>Suas áreas</h2><a href="#" data-go="workspaces">Gerenciar</a></div><div class="workspace-list"><div class="workspace"><span class="workspace-mark" style="background:#e7f5ed;color:#16845b">FI</span><span class="workspace-meta"><strong>Financeiro</strong><span>4 documentos · 8 membros</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span></div><div class="workspace"><span class="workspace-mark" style="background:#fff0e8;color:#c66327">RH</span><span class="workspace-meta"><strong>Recursos Humanos</strong><span>3 documentos · 12 membros</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span></div><div class="workspace"><span class="workspace-mark" style="background:#eeeafe;color:#6954bd">OP</span><span class="workspace-meta"><strong>Operações</strong><span>2 documentos · 6 membros</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span></div></div></div></div>
+        </section>
 
-SyntaxError: Unexpected end of input
-    at makeContextifyScript (node:internal/vm:194:14)
-    at compileScript (node:internal/process/execution:388:10)
-    at evalTypeScript (node:internal/process/execution:260:22)
-    at node:internal/main/eval_string:71:3
+        <section class="view" id="chat"><div class="page-head"><div><div class="eyebrow">Consulta contextual</div><h1>Converse com a IA</h1><p class="sub">Pergunte apenas sobre os documentos das áreas que você pode acessar.</p></div><button class="secondary" id="newChat">+ Nova conversa</button></div><div class="chat-shell"><div class="card chat-list"><div class="chat-list-head"><strong>Conversas recentes</strong><button class="icon-btn" style="width:28px;height:28px" aria-label="Nova conversa">+</button></div><div class="chat-item active"><strong>Política de reembolso</strong><span>Hoje, 10:14</span></div><div class="chat-item"><strong>Metas comerciais Q3</strong><span>Ontem, 15:40</span></div><div class="chat-item"><strong>Benefícios e férias</strong><span>05 dez, 09:12</span></div></div><div class="card chat-panel"><div class="chat-head"><div><strong>Política de reembolso</strong><small>Áreas consultadas: Financeiro, Comercial</small></div><span class="tag amber">Provedor pendente</span></div><div class="chat-body" id="chatBody"><div class="message"><span class="message-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17.5a6 6 0 1 1 9.5-7.3A4.5 4.5 0 0 1 17 19H8.5a3.5 3.5 0 0 1-1.5-1.5Z"/><path d="M12 8.5v6M9 11.5h6"/></svg></span><div class="bubble">Olá! Esta é a área de consultas da sua empresa. Quando o provedor RAG estiver conectado, minhas respostas trarão somente informações encontradas nos documentos autorizados, com suas respectivas fontes.</div></div><div class="message user"><span class="message-avatar">MC</span><div class="bubble">Qual é o prazo para solicitar reembolso de uma despesa?</div></div><div class="message"><span class="message-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div class="bubble"><strong>Integração ainda não configurada</strong><br/>Não posso responder com segurança sem consultar os documentos autorizados. Configure o provedor RAG em <button data-go="integration" style="border:0;background:none;color:var(--blue);padding:0;font-weight:700">Integração de IA</button> para habilitar esta consulta.<div class="sources"><span class="source">Nenhuma fonte recuperada</span></div></div></div></div><div class="chat-composer"><p class="composer-note">As respostas devem citar apenas fontes retornadas pelo provedor RAG. Não compartilhe dados sensíveis desnecessários.</p><div class="composer"><textarea id="question" placeholder="Pergunte sobre seus documentos..." aria-label="Pergunte sobre seus documentos"></textarea><button class="primary" id="sendQuestion" aria-label="Enviar pergunta"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 4 16 8-16 8 3-8-3-8ZM7 12h13"/></svg></button></div></div></div></div></section>
 
-Node.js v24.22.3
+        <section class="view" id="documents"><div class="page-head"><div><div class="eyebrow">Base de conhecimento</div><h1>Documentos</h1><p class="sub">Arquivos privados, organizados por área e visíveis somente a membros autorizados.</p></div><button class="primary" id="uploadBtn"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Enviar documento</button></div><div class="toolbar"><div class="searchbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><input id="docSearch" placeholder="Buscar documento..." aria-label="Buscar documento" /></div><select class="select" id="areaFilter" aria-label="Filtrar por área"><option value="all">Todas as áreas</option><option>Financeiro</option><option>Recursos Humanos</option><option>Operações</option><option>Comercial</option><option>Tecnologia</option></select><select class="select" aria-label="Filtrar por status"><option>Todos os status</option><option>Disponível</option><option>Processando</option><option>Erro</option></select></div><div class="card table-wrap"><table><thead><tr><th>Documento</th><th>Área</th><th>Enviado por</th><th>Atualizado em</th><th>Status</th><th></th></tr></thead><tbody id="docRows"><tr data-area="Financeiro"><td><div class="doc-name"><span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><span><strong>Relatório de resultados Q3.pdf</strong><span>PDF · 2,4 MB</span></span></div></td><td>Financeiro</td><td>Marina Costa</td><td>07 dez 2026</td><td><span class="tag green">Disponível</span></td><td><div class="row-actions"><button title="Mais opções" aria-label="Mais opções">•••</button></div></td></tr><tr data-area="Recursos Humanos"><td><div class="doc-name"><span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><span><strong>Política de férias e ausências.docx</strong><span>DOCX · 784 KB</span></span></div></td><td>Recursos Humanos</td><td>Rafael Mendes</td><td>05 dez 2026</td><td><span class="tag green">Disponível</span></td><td><div class="row-actions"><button title="Mais opções" aria-label="Mais opções">•••</button></div></td></tr><tr data-area="Operações"><td><div class="doc-name"><span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><span><strong>Manual de operação das lojas.pdf</strong><span>PDF · 8,1 MB</span></span></div></td><td>Operações</td><td>Ana Souza</td><td>03 dez 2026</td><td><span class="tag amber">Processando</span></td><td><div class="row-actions"><button title="Mais opções" aria-label="Mais opções">•••</button></div></td></tr><tr data-area="Comercial"><td><div class="doc-name"><span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><span><strong>Playbook de vendas 2026.pdf</strong><span>PDF · 4,6 MB</span></span></div></td><td>Comercial</td><td>Marina Costa</td><td>29 nov 2026</td><td><span class="tag green">Disponível</span></td><td><div class="row-actions"><button title="Mais opções" aria-label="Mais opções">•••</button></div></td></tr><tr data-area="Tecnologia"><td><div class="doc-name"><span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><span><strong>Guia de acesso aos sistemas.txt</strong><span>TXT · 12 KB</span></span></div></td><td>Tecnologia</td><td>Lucas Lima</td><td>26 nov 2026</td><td><span class="tag red">Erro</span></td><td><div class="row-actions"><button title="Mais opções" aria-label="Mais opções">•••</button></div></td></tr></tbody></table></div></section>
+
+        <section class="view" id="workspaces"><div class="page-head"><div><div class="eyebrow">Governança de acesso</div><h1>Áreas de trabalho</h1><p class="sub">Separe contextos, documentos e membros para manter as respostas seguras.</p></div><button class="primary" id="newWorkspace">+ Nova área</button></div><div class="workspace-grid"><div class="card workspace-card"><span class="workspace-mark" style="background:#e7f5ed;color:#16845b">FI</span><strong>Financeiro</strong><p>Resultados, orçamento e políticas financeiras.</p><footer><span>4 documentos</span><span>8 membros</span></footer></div><div class="card workspace-card"><span class="workspace-mark" style="background:#fff0e8;color:#c66327">RH</span><strong>Recursos Humanos</strong><p>Políticas internas, benefícios e pessoas.</p><footer><span>3 documentos</span><span>12 membros</span></footer></div><div class="card workspace-card"><span class="workspace-mark" style="background:#eeeafe;color:#6954bd">OP</span><strong>Operações</strong><p>Manuais, processos e rotina das lojas.</p><footer><span>2 documentos</span><span>6 membros</span></footer></div><div class="card workspace-card"><span class="workspace-mark" style="background:#e6f3fb;color:#2682ae">CO</span><strong>Comercial</strong><p>Metas, playbooks e materiais de venda.</p><footer><span>2 documentos</span><span>9 membros</span></footer></div><div class="card workspace-card"><span class="workspace-mark" style="background:#f4ebff;color:#8e50b8">TE</span><strong>Tecnologia</strong><p>Acessos, sistemas e documentação técnica.</p><footer><span>1 documento</span><span>4 membros</span></footer></div></div></section>
+
+        <section class="view" id="users"><div class="page-head"><div><div class="eyebrow">Administração</div><h1>Usuários e permissões</h1><p class="sub">Controle perfis e acessos por área de trabalho.</p></div><button class="primary" id="inviteBtn">+ Convidar usuário</button></div><div class="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></svg><span>As permissões são aplicadas no servidor e no banco de dados. Esconder uma ação na interface não concede nem remove acesso.</span></div><div class="card table-wrap"><table><thead><tr><th>Usuário</th><th>Perfil</th><th>Áreas autorizadas</th><th>Último acesso</th><th>Status</th><th></th></tr></thead><tbody><tr><td><div class="doc-name"><span class="avatar">MC</span><span><strong>Marina Costa</strong><span>marina@empresa.com</span></span></div></td><td><span class="tag blue">Administrador</span></td><td>Todas as áreas</td><td>Agora</td><td><span class="tag green">Ativo</span></td><td><div class="row-actions"><button aria-label="Mais opções">•••</button></div></td></tr><tr><td><div class="doc-name"><span class="avatar" style="background:#ffead9;color:#ae6221">RM</span><span><strong>Rafael Mendes</strong><span>rafael@empresa.com</span></span></div></td><td><span class="tag blue">Gestor</span></td><td>RH, Operações</td><td>Hoje, 08:51</td><td><span class="tag green">Ativo</span></td><td><div class="row-actions"><button aria-label="Mais opções">•••</button></div></td></tr><tr><td><div class="doc-name"><span class="avatar" style="background:#e8e1fb;color:#6d53ae">AS</span><span><strong>Ana Souza</strong><span>ana@empresa.com</span></span></div></td><td><span class="tag blue">Usuário</span></td><td>Operações, Comercial</td><td>Ontem, 17:04</td><td><span class="tag green">Ativo</span></td><td><div class="row-actions"><button aria-label="Mais opções">•••</button></div></td></tr></tbody></table></div></section>
+
+        <section class="view" id="integration"><div class="page-head"><div><div class="eyebrow">Configuração protegida</div><h1>Integração de IA</h1><p class="sub">Conecte o provedor RAG no servidor para ativar consultas com fontes.</p></div><span class="tag amber" style="margin-top:8px">Configuração pendente</span></div><div class="integration"><div class="card form-card"><h2>Provedor RAG</h2><p class="sub" style="margin-top:7px">AnythingLLM é o primeiro adaptador suportado.</p><div class="pending" style="margin-top:19px"><strong>Conexão não configurada</strong>As credenciais ainda não estão disponíveis neste ambiente de demonstração.</div><label for="providerUrl">URL base do provedor</label><input class="input" id="providerUrl" placeholder="https://anythingllm.suaempresa.com" disabled /><label for="workspaceSlug">Workspace do AnythingLLM</label><input class="input" id="workspaceSlug" placeholder="financeiro" disabled /><label for="serverKey">Chave do servidor</label><input class="input" id="serverKey" placeholder="Configurada apenas no ambiente do servidor" type="password" disabled /><button class="primary" style="margin-top:20px" id="saveIntegration">Salvar configuração</button></div><div class="card form-card"><h2>Princípios de segurança</h2><p class="sub" style="margin-top:7px">O caminho de consulta precisa respeitar o contexto do usuário.</p><div class="check-list"><div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg><span>Tokens e URLs privadas ficam somente no servidor.</span></div><div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg><span>A consulta filtra documentos pelas áreas autorizadas antes de chamar o RAG.</span></div><div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg><span>Respostas devem reconhecer quando não há informação suficiente.</span></div><div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg><span>Fontes retornadas pelo provedor aparecem junto da resposta.</span></div></div><div class="notice" style="margin:0;background:#f8fafc;border-color:#e6ebf2;color:#657692"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></svg><span>O OCR de PDFs digitalizados não está implementado nesta versão.</span></div></div></div></section>
+      </div>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">Adicionar documento</h2><button id="closeModal" aria-label="Fechar">✕</button></div><p class="sub" id="modalIntro">O arquivo ficará pendente até ser processado no armazenamento privado.</p><form id="uploadForm"><label>Arquivo<input class="input" type="file" id="fileInput" accept=".pdf,.docx,.txt" required /></label><label>Área de trabalho<select class="select" style="width:100%;margin-top:6px" required><option>Financeiro</option><option>Recursos Humanos</option><option>Operações</option><option>Comercial</option><option>Tecnologia</option></select></label><label>Categoria<input class="input" placeholder="Ex.: Política, relatório, manual" /></label><div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancelar</button><button type="submit" class="primary">Enviar para processamento</button></div></form></div></div><div class="toast" id="toast" role="status"></div>
+  <script>
+    const views = [...document.querySelectorAll('.view')]; const nav = [...document.querySelectorAll('[data-view]')]; const crumb = document.getElementById('crumbTitle');
+    const titles = {home:'Visão geral',chat:'Conversar com a IA',documents:'Documentos',workspaces:'Áreas de trabalho',users:'Usuários e permissões',integration:'Integração de IA'};
+    function go(view){ views.forEach(v=>v.classList.toggle('active',v.id===view)); nav.forEach(n=>n.classList.toggle('active',n.dataset.view===view)); crumb.textContent=titles[view]||'Visão geral'; document.getElementById('sidebar').classList.remove('open'); window.scrollTo({top:0,behavior:'smooth'}); }
+    nav.forEach(n=>n.addEventListener('click',()=>go(n.dataset.view))); document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();go(el.dataset.go)}));
+    document.getElementById('mobileMenu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+    const modal=document.getElementById('modalBackdrop'); const toast=document.getElementById('toast'); function openModal(){modal.classList.add('open');document.getElementById('fileInput').focus()} function closeModal(){modal.classList.remove('open')}
+    document.getElementById('uploadBtn').addEventListener('click',openModal); document.getElementById('closeModal').addEventListener('click',closeModal); document.getElementById('cancelModal').addEventListener('click',closeModal); modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+    function showToast(message){toast.textContent=message;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3600)}
+    document.getElementById('uploadForm').addEventListener('submit',e=>{e.preventDefault();const f=document.getElementById('fileInput').files[0]; if(!f)return; closeModal();showToast('Upload preparado. Conecte o Supabase para persistir o arquivo com segurança.');e.target.reset()});
+    document.getElementById('docSearch').addEventListener('input',filterDocs);document.getElementById('areaFilter').addEventListener('change',filterDocs); function filterDocs(){const q=document.getElementById('docSearch').value.toLowerCase(),area=document.getElementById('areaFilter').value;document.querySelectorAll('#docRows tr').forEach(row=>{row.style.display=(!q||row.textContent.toLowerCase().includes(q))&&(area==='all'||row.dataset.area===area)?'':'none'})}
+    document.getElementById('sendQuestion').addEventListener('click',sendQuestion); document.getElementById('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendQuestion()}}); function sendQuestion(){const input=document.getElementById('question'),value=input.value.trim();if(!value){showToast('Escreva uma pergunta antes de enviar.');return}const body=document.getElementById('chatBody');const msg=document.createElement('div');msg.className='message user';msg.innerHTML='<span class="message-avatar">MC</span><div class="bubble"></div>';msg.querySelector('.bubble').textContent=value;body.appendChild(msg);input.value='';setTimeout(()=>{const reply=document.createElement('div');reply.className='message';reply.innerHTML='<span class="message-avatar">⌁</span><div class="bubble"><strong>Consulta indisponível neste ambiente</strong><br/>A integração RAG ainda não está configurada. Não vou inventar uma resposta nem fontes. Um administrador pode habilitar o provedor em <button data-go="integration" style="border:0;background:none;color:var(--blue);padding:0;font-weight:700">Integração de IA</button>.</div>';body.appendChild(reply);reply.querySelector('[data-go]').addEventListener('click',()=>go('integration'));body.scrollTop=body.scrollHeight},450)}
+    document.getElementById('newChat').addEventListener('click',()=>{document.getElementById('chatBody').innerHTML='<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3.5-.8L4 20l1.8-3.4A7.2 7.2 0 0 1 4.5 12 7.5 7.5 0 0 1 12 4.5a7.5 7.5 0 0 1 8 7Z"/></svg><strong>Nova conversa</strong><span>Selecione uma área e faça sua primeira pergunta.</span></div>';showToast('Nova conversa iniciada.')});
+    document.getElementById('saveIntegration').addEventListener('click',()=>showToast('Configuração bloqueada: defina as variáveis no servidor.')); document.getElementById('inviteBtn').addEventListener('click',()=>showToast('Convites serão habilitados quando o Supabase Auth estiver configurado.')); document.getElementById('newWorkspace').addEventListener('click',()=>showToast('Criação de áreas requer uma sessão autenticada.'));
+  </script>
+  <script>
+    (() => {
+      const content = document.querySelector('.content');
+      const integrationView = document.getElementById('integration');
+      const adminSection = document.createElement('section');
+      adminSection.className = 'view';
+      adminSection.id = 'admin';
+      adminSection.innerHTML = `
+        <div class="page-head">
+          <div><div class="eyebrow">Controle global</div><h1>Administração geral</h1><p class="sub">Um único lugar para governar usuários, áreas, documentos, segurança e a integração de IA.</p></div>
+          <span class="tag blue">Acesso total</span>
+        </div>
+        <div class="admin-shell">
+          <div class="admin-banner"><div><h2>Centro de comando do workspace</h2><p>As ações desta área afetam todo o ambiente. Use os atalhos para revisar permissões, organizar a base de conhecimento e manter a consulta com IA dentro das regras da empresa.</p></div><span class="tag">Ambiente de demonstração</span></div>
+          <div class="admin-kpis">
+            <div class="card admin-kpi"><span>Usuários cadastrados</span><strong>24</strong><small>3 perfis ativos</small></div>
+            <div class="card admin-kpi"><span>Áreas de trabalho</span><strong>5</strong><small>Todos os acessos revisados</small></div>
+            <div class="card admin-kpi"><span>Documentos no sistema</span><strong>12</strong><small>1 precisa de reprocessamento</small></div>
+            <div class="card admin-kpi"><span>Ações auditadas</span><strong>98%</strong><small>Últimos 30 dias</small></div>
+          </div>
+          <div class="admin-layout">
+            <div class="card admin-panel">
+              <h2>Ações administrativas</h2><p class="sub">Atalhos para as operações que exigem privilégio global.</p>
+              <div class="admin-actions">
+                <button class="admin-action" data-admin-go="documents"><span class="admin-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><span><strong>Gerenciar documentos</strong><span>Enviar, reprocessar e arquivar arquivos.</span></span></button>
+                <button class="admin-action" data-admin-go="workspaces"><span class="admin-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span><span><strong>Organizar áreas</strong><span>Criar áreas e definir responsáveis.</span></span></button>
+                <button class="admin-action" data-admin-go="users"><span class="admin-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 11a2.5 2.5 0 1 0 0-5M16 14.5a4.6 4.6 0 0 1 4.5 4.5"/></svg></span><span><strong>Usuários e permissões</strong><span>Convidar, alterar perfis e revisar acessos.</span></span></button>
+                <button class="admin-action" data-admin-go="integration"><span class="admin-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 12a4 4 0 0 1 4-4h3a4 4 0 0 1 0 8h-3"/><path d="M16 12a4 4 0 0 1-4 4H9a4 4 0 0 1 0-8h3"/></svg></span><span><strong>Configurar IA e RAG</strong><span>Provedor, chaves e regras de consulta.</span></span></button>
+              </div>
+            </div>
+            <div class="card admin-panel">
+              <h2>Atividade administrativa</h2><p class="sub">Ações recentes registradas no ambiente.</p>
+              <div class="admin-list">
+                <div class="admin-list-row"><span class="activity-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><div><strong>Documento enviado</strong><small>Relatório de resultados Q3.pdf</small></div><time>Hoje</time></div>
+                <div class="admin-list-row"><span class="activity-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/></svg></span><div><strong>Permissão revisada</strong><small>Área de Recursos Humanos</small></div><time>Ontem</time></div>
+                <div class="admin-list-row"><span class="activity-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span><div><strong>Usuário convidado</strong><small>Operações · perfil Usuário</small></div><time>02 dez</time></div>
+              </div>
+            </div>
+          </div>
+          <div class="card admin-panel">
+            <h2>Políticas globais</h2><p class="sub">Regras padrão que protegem todos os espaços de trabalho.</p>
+            <div class="admin-permissions">
+              <div class="admin-permission"><span><strong>RLS obrigatório</strong><br/>Filtrar dados por organização e área.</span><span class="admin-toggle on" role="switch" aria-checked="true"></span></div>
+              <div class="admin-permission"><span><strong>Fontes nas respostas</strong><br/>Exigir referências retornadas pelo provedor RAG.</span><span class="admin-toggle on" role="switch" aria-checked="true"></span></div>
+              <div class="admin-permission"><span><strong>Auditoria administrativa</strong><br/>Registrar alterações sem guardar segredos.</span><span class="admin-toggle on" role="switch" aria-checked="true"></span></div>
+            </div>
+          </div>
+        </div>`;
+      content.insertBefore(adminSection, integrationView);
+
+      const adminNav = document.querySelectorAll('.sidebar .nav')[1];
+      const adminButton = document.createElement('button');
+      adminButton.dataset.view = 'admin';
+      adminButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 5 6v5c0 4.7 2.8 8.1 7 10 4.2-1.9 7-5.3 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>Administração geral';
+      adminNav.insertBefore(adminButton, adminNav.firstElementChild);
+
+      const openAdmin = () => {
+        document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === 'admin'));
+        document.querySelectorAll('[data-view]').forEach(item => item.classList.toggle('active', item.dataset.view === 'admin'));
+        document.getElementById('crumbTitle').textContent = 'Administração geral';
+        document.getElementById('sidebar').classList.remove('open');
+        document.body.classList.remove('mobile-menu-open');
+        window.scrollTo({top:0, behavior:'smooth'});
+      };
+      adminButton.addEventListener('click', openAdmin);
+      adminSection.querySelectorAll('[data-admin-go]').forEach(button => button.addEventListener('click', () => {
+        const target = document.querySelector('[data-view="' + button.dataset.adminGo + '"]');
+        if (target) target.click();
+      }));
+      adminSection.querySelectorAll('.admin-toggle').forEach(toggle => toggle.addEventListener('click', () => {
+        const enabled = toggle.classList.toggle('on');
+        toggle.setAttribute('aria-checked', String(enabled));
+      }));
+
+      const sidebar = document.getElementById('sidebar');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenu.addEventListener('click', () => document.body.classList.toggle('mobile-menu-open'));
+      document.addEventListener('click', event => {
+        if (document.body.classList.contains('mobile-menu-open') && !sidebar.contains(event.target) && !mobileMenu.contains(event.target)) {
+          sidebar.classList.remove('open');
+          document.body.classList.remove('mobile-menu-open');
+        }
+      });
+    })();
+  </script>
+</body>
+  <script>
+    // Personaliza o workspace sem alterar os dados demonstrativos de outras pessoas.
+    (() => {
+      const replaceName = (value) => value.replaceAll('Marina Costa', 'Thiago').replaceAll('Marina', 'Thiago').replaceAll('marina@empresa.com', 'thiago@empresa.com').replaceAll('MC', 'TH');
+      const updateText = (root) => {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(node => { const next = replaceName(node.nodeValue); if (next !== node.nodeValue) node.nodeValue = next; });
+      };
+      updateText(document.body);
+      new MutationObserver(() => updateText(document.body)).observe(document.body, {subtree:true, childList:true, characterData:true});
+    })();
+  </script>
+</body>
+</html>
