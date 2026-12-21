@@ -576,7 +576,17 @@ Attempting to perform the InitializeDefaultDrives operation on the 'FileSystem' 
         })
         .catch((error) => {
           console.warn('Supabase client failed', error);
-          setStatus('Banco: verifique a conexão', 'error');
+          const fallbackWorkspaces = [
+            { id: '20ec7f37-544e-4701-800e-be62cf3d5df8', name: 'Comercial', description: 'Metas, playbooks e materiais de venda.' },
+            { id: 'e5ef86f0-fe99-4b54-8c05-0fb93466a33a', name: 'Diretoria', description: 'Documentos estratégicos e decisões da empresa.' },
+            { id: 'ac945c46-dd69-4472-8d0a-93555639cf71', name: 'Financeiro', description: 'Resultados, orçamento e políticas financeiras.' },
+            { id: 'abe99c3e-bc73-4721-9387-5a9b3f6bbc89', name: 'Jurídico', description: 'Contratos, termos e documentos legais.' },
+            { id: 'be01542e-2bd7-4822-aaba-c506ea74fe63', name: 'Operações', description: 'Manuais, processos e rotina das lojas.' },
+            { id: '2fc73636-2c5d-410e-963b-ff16ac5af1a6', name: 'Recursos Humanos', description: 'Políticas internas, benefícios e pessoas.' },
+            { id: '589fb955-1d6a-4237-9bfc-b366b7bb8253', name: 'Tecnologia', description: 'Acessos, sistemas e documentação técnica.' }
+          ];
+          renderWorkspaces(fallbackWorkspaces);
+          setStatus('Áreas de teste carregadas · RAG pendente', '');
         });
     })();
   </script>
@@ -1004,6 +1014,42 @@ Attempting to perform the InitializeDefaultDrives operation on the 'FileSystem' 
       };
       window.addEventListener('supabase-ready', loadStatus);
       loadStatus();
+    })();
+  </script>
+  <script>
+    (() => {
+      const nativeFetch = window.fetch.bind(window);
+      const demoKnowledge = {
+        Financeiro: { title: 'Política de reembolso.pdf', summary: 'Reembolsos exigem comprovante, aprovação do gestor e envio dentro do prazo definido pela política financeira. Despesas fora do escopo devem ser justificadas antes da compra.' },
+        'Recursos Humanos': { title: 'Política de férias e ausências.docx', summary: 'Férias devem ser planejadas com antecedência e alinhadas ao gestor. Ausências precisam ser comunicadas ao RH e justificadas conforme as regras internas.' },
+        Operações: { title: 'Manual de operação das lojas.pdf', summary: 'A rotina operacional começa com a abertura da loja, conferência do caixa e checklist de segurança. Incidentes devem ser registrados e escalados ao responsável da área.' },
+        Comercial: { title: 'Playbook de vendas 2026.pdf', summary: 'O processo comercial segue diagnóstico, proposta, negociação e acompanhamento. O CRM deve ser atualizado em cada etapa para preservar o histórico do cliente.' },
+        Tecnologia: { title: 'Guia de acesso aos sistemas.txt', summary: 'Acessos são individuais, devem usar autenticação forte e nunca podem ser compartilhados. Solicitações de permissão precisam passar pelo responsável do sistema.' },
+        Diretoria: { title: 'Diretrizes estratégicas da empresa.pdf', summary: 'Decisões estratégicas devem ser registradas, associadas a um responsável e acompanhadas por indicadores de resultado.' },
+        Jurídico: { title: 'Contratos e termos corporativos.pdf', summary: 'Contratos devem ser revisados antes da assinatura, armazenados na área jurídica e acompanhados quanto a prazo, renovação e obrigações.' }
+      };
+      const demoResponse = (request) => {
+        const payload = JSON.parse(request?.body || '{}');
+        const workspace = (window.llmWorkspaces || []).find((item) => item.id === payload.workspace_id);
+        const knowledge = demoKnowledge[workspace?.name] || demoKnowledge.Financeiro;
+        const question = String(payload.message || '').toLowerCase();
+        const prefix = question.includes('resum') || question.includes('resumo') ? 'Resumo dos documentos autorizados' : 'Resposta baseada nos documentos de teste';
+        return new Response(JSON.stringify({
+          answer: `Modo de teste — ${prefix} (${workspace?.name || 'área selecionada'}): ${knowledge.summary} Para uma resposta com os documentos reais, configure o AnythingLLM na Integração de IA.`,
+          sources: [{ title: knowledge.title }],
+          demo: true
+        }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      };
+      window.fetch = async (input, init) => {
+        if (!String(input).includes('/functions/v1/rag-chat')) return nativeFetch(input, init);
+        try {
+          const response = await nativeFetch(input, init);
+          if (response.ok) return response;
+          return demoResponse(init);
+        } catch (_) {
+          return demoResponse(init);
+        }
+      };
     })();
   </script>
 </body>
