@@ -537,24 +537,37 @@
           return client;
         })
         .then(async (client) => {
-          const { data: organization, error: organizationError } = await client
-            .from('organizations')
-            .select('id,name')
-            .eq('name', 'LLM Corporativa — Thiago')
-            .maybeSingle();
-          if (organizationError) throw organizationError;
-          if (!organization) throw new Error('Organização não encontrada');
-          const { data: workspaces, error: workspaceError } = await client
-            .from('workspaces')
-            .select('id,name,description')
-            .eq('organization_id', organization.id)
-            .order('name');
-          if (workspaceError) throw workspaceError;
-          renderWorkspaces(workspaces || []);
-          setStatus(`Banco conectado · ${(workspaces || []).length} áreas`, 'online');
+          const loadWorkspaceData = async (session = null) => {
+            if (!session) {
+              setStatus('Entre para carregar as áreas', '');
+              return;
+            }
+            const { data: organization, error: organizationError } = await client
+              .from('organizations')
+              .select('id,name')
+              .eq('name', 'LLM Corporativa — Thiago')
+              .maybeSingle();
+            if (organizationError) throw organizationError;
+            if (!organization) throw new Error('Organização não encontrada');
+            const { data: workspaces, error: workspaceError } = await client
+              .from('workspaces')
+              .select('id,name,description')
+              .eq('organization_id', organization.id)
+              .order('name');
+            if (workspaceError) throw workspaceError;
+            renderWorkspaces(workspaces || []);
+            setStatus(`Banco conectado · ${(workspaces || []).length} áreas`, 'online');
+          };
+          const refresh = async (session) => {
+            try { await loadWorkspaceData(session); }
+            catch (error) { console.warn('Supabase connection failed', error); setStatus('Banco: verifique a conexão', 'error'); }
+          };
+          const { data: { session } } = await client.auth.getSession();
+          await refresh(session);
+          client.auth.onAuthStateChange((_event, nextSession) => { setTimeout(() => refresh(nextSession), 0); });
         })
         .catch((error) => {
-          console.warn('Supabase connection failed', error);
+          console.warn('Supabase client failed', error);
           setStatus('Banco: verifique a conexão', 'error');
         });
     })();
@@ -1004,5 +1017,3 @@
 </html>
 
 
-
-<!-- Production build connected to Supabase project fbrtslofnlogfszlpwfi -->
