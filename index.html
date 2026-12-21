@@ -551,9 +551,24 @@ Attempting to perform the InitializeDefaultDrives operation on the 'FileSystem' 
             renderWorkspaces(workspaces || []);
             setStatus(`Banco conectado · ${(workspaces || []).length} áreas`, 'online');
           };
+          const demoWorkspaces = [
+            { id: '20ec7f37-544e-4701-800e-be62cf3d5df8', name: 'Comercial', description: 'Metas, playbooks e materiais de venda.' },
+            { id: 'e5ef86f0-fe99-4b54-8c05-0fb93466a33a', name: 'Diretoria', description: 'Documentos estratégicos e decisões da empresa.' },
+            { id: 'ac945c46-dd69-4472-8d0a-93555639cf71', name: 'Financeiro', description: 'Resultados, orçamento e políticas financeiras.' },
+            { id: 'abe99c3e-bc73-4721-9387-5a9b3f6bbc89', name: 'Jurídico', description: 'Contratos, termos e documentos legais.' },
+            { id: 'be01542e-2bd7-4822-aaba-c506ea74fe63', name: 'Operações', description: 'Manuais, processos e rotina das lojas.' },
+            { id: '2fc73636-2c5d-410e-963b-ff16ac5af1a6', name: 'Recursos Humanos', description: 'Políticas internas, benefícios e pessoas.' },
+            { id: '589fb955-1d6a-4237-9bfc-b366b7bb8253', name: 'Tecnologia', description: 'Acessos, sistemas e documentação técnica.' }
+          ];
           const refresh = async (session) => {
             try { await loadWorkspaceData(session); }
-            catch (error) { console.warn('Supabase connection failed', error); setStatus('Banco: verifique a conexão', 'error'); }
+            catch (error) {
+              console.warn('Supabase workspace catalog failed', error);
+              if (session) {
+                renderWorkspaces(demoWorkspaces);
+                setStatus('Áreas de teste carregadas · RAG pendente', '');
+              } else setStatus('Entre para carregar as áreas', '');
+            }
           };
           const { data: { session } } = await client.auth.getSession();
           await refresh(session);
