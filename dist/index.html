@@ -1,3 +1,4 @@
+Attempting to perform the InitializeDefaultDrives operation on the 'FileSystem' provider failed.
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -114,7 +115,7 @@
     .workspace-card .workspace-mark { margin-bottom:18px; }
     .workspace-card strong { display:block; font-size:16px; }
     .workspace-card p { color:var(--muted); font-size:13px; line-height:1.45; margin:7px 0 15px; }
-    .workspace-card footer { display:flex; justify-content:space-between; color:#8190a7; font-size:11px; border-top:1px solid #edf0f5; padding-top:12px; }
+    .workspace-card footer { display:flex; justify-content:space-between; color:#8190a7; font-size:11px; border-top:1px solid #edf0f5; padding-top:12px; } .workspace-actions { display:flex; gap:7px; margin-top:14px; } .workspace-action { flex:1; border:1px solid var(--line); background:#fff; color:#526580; border-radius:8px; padding:8px 7px; font-size:11px; font-weight:700; } .workspace-action:hover { color:var(--blue); border-color:#b9caf2; } .workspace-action.upload { color:var(--blue); background:#f5f8ff; border-color:#dce7ff; }
     .chat-shell { display:grid; grid-template-columns:255px minmax(0,1fr); gap:17px; min-height:590px; }
     .chat-list { padding:12px; }
     .chat-list-head { display:flex; justify-content:space-between; align-items:center; padding:8px 6px 12px; }
@@ -184,7 +185,7 @@
     }
     @media (max-width:720px) { .app { display:block; } .sidebar { position:fixed; inset:0 auto 0 0; width:260px; max-height:100dvh; transform:translateX(-100%); transition:transform .22s ease; z-index:7; box-shadow:20px 0 40px rgba(8,18,35,.2); } .sidebar.open { transform:none; } body.mobile-menu-open::before { content:""; position:fixed; inset:0; z-index:6; background:rgba(10,22,42,.42); } .mobile-menu { display:grid; place-items:center; width:40px; height:40px; border:1px solid var(--line); background:#fff; border-radius:9px; color:#5c708f; } .topbar { padding:env(safe-area-inset-top, 0px) 16px 0; height:calc(68px + env(safe-area-inset-top, 0px)); } .content { padding:24px 16px calc(40px + env(safe-area-inset-bottom, 0px)); } .page-head { display:block; } .page-actions { margin-top:16px; } .page-actions .primary,.page-actions .secondary { flex:1; min-height:46px; } .stats { gap:10px; } .stat { padding:14px; } .stat strong { font-size:23px; } .searchbar { min-width:0; flex:1; min-height:44px; } .toolbar .select { flex:1; min-height:44px; } .workspace-grid { grid-template-columns:1fr; } .chat-shell { grid-template-columns:1fr; min-height:0; } .chat-list { display:none; } .chat-body { padding:21px 17px; min-height:420px; } .chat-head { padding:15px 17px; } .chat-composer { position:sticky; bottom:0; background:#fff; padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px)); } .composer .primary { flex:0 0 48px; width:48px; height:48px; padding:0; } .integration { gap:14px; } h1 { font-size:25px; } }
     .db-status { display:inline-flex; align-items:center; gap:7px; padding:8px 11px; border:1px solid #dfe8f3; border-radius:999px; color:#61738d; background:#f8fbff; font-size:11px; font-weight:700; white-space:nowrap; } .db-status::before { content:""; width:7px; height:7px; border-radius:50%; background:#f0b429; box-shadow:0 0 0 3px rgba(240,180,41,.14); } .db-status.online { color:#117a55; border-color:#cdeedc; background:#f1fbf5; } .db-status.online::before { background:#20b879; box-shadow:0 0 0 3px rgba(32,184,121,.14); } .db-status.error { color:#a94545; border-color:#f1d3d3; background:#fff7f7; } .db-status.error::before { background:#d96666; box-shadow:0 0 0 3px rgba(217,102,102,.14); } @media (max-width:720px) { .db-status { max-width:calc(100vw - 120px); overflow:hidden; text-overflow:ellipsis; } }
-    .user-tools { display:flex; gap:10px; align-items:center; justify-content:space-between; margin:16px 0; flex-wrap:wrap; } .user-tools .input { min-width:220px; flex:1; } .user-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; } .user-form-grid label { display:grid; gap:6px; color:#526580; font-size:12px; font-weight:700; } .user-workspaces { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:7px; } .user-workspaces label { display:flex; align-items:center; gap:8px; padding:10px; border:1px solid var(--line); border-radius:9px; color:#526580; font-size:12px; font-weight:600; } .user-workspaces input { accent-color:var(--blue); } .user-form-error { color:#b44a4a; font-size:12px; margin-top:10px; } .row-actions button[data-user-action] { border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:11px; color:#526580; background:#fff; } @media (max-width:720px) { .user-form-grid,.user-workspaces { grid-template-columns:1fr; } .user-tools .input { min-width:100%; } }
+    .user-tools { display:flex; gap:10px; align-items:center; justify-content:space-between; margin:16px 0; flex-wrap:wrap; } .user-tools .input { min-width:220px; flex:1; } .user-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; } .user-form-grid label { display:grid; gap:6px; color:#526580; font-size:12px; font-weight:700; } .user-workspaces { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:7px; } .user-workspaces label { display:flex; align-items:center; gap:8px; padding:10px; border:1px solid var(--line); border-radius:9px; color:#526580; font-size:12px; font-weight:600; } .user-workspaces input { accent-color:var(--blue); } .user-form-error { color:#b44a4a; font-size:12px; margin-top:10px; } .row-actions button[data-user-action] { border:1px solid var(--line); border-radius:8px; padding:7px 9px; font-size:11px; color:#526580; background:#fff; } .row-actions button.danger-text { color:var(--red); border-color:#f1d3d3; } .auth-button { white-space:nowrap; min-height:36px; } .auth-switch { border:0; background:none; color:var(--blue); padding:0; font-size:12px; font-weight:700; } .auth-copy { color:#61738d; font-size:13px; line-height:1.5; margin:0 0 14px; } @media (max-width:720px) { .user-form-grid,.user-workspaces { grid-template-columns:1fr; } .user-tools .input { min-width:100%; } .auth-button { padding:8px 10px; font-size:12px; } }
     .admin-shell { display:grid; gap:18px; }
     .admin-banner { background:linear-gradient(135deg,#13213a 0%,#1d3764 100%); color:#fff; border-radius:14px; padding:24px; display:flex; align-items:flex-start; justify-content:space-between; gap:18px; box-shadow:0 14px 30px rgba(19,33,58,.16); }
     .admin-banner h2 { color:#fff; font-size:20px; margin:0 0 6px; }
@@ -243,7 +244,7 @@
       <div class="sidebar-foot"><div class="user-chip"><span class="avatar">MC</span><span>Marina Costa<small>Administrador</small></span></div></div>
     </aside>
     <main class="main">
-      <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="crumb">Workspace / <strong id="crumbTitle">Visão geral</strong></div></div><div class="top-actions"><button class="icon-btn" aria-label="Notificações" title="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></button><span class="avatar">MC</span></div></header>
+      <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="crumb">Workspace / <strong id="crumbTitle">Visão geral</strong></div></div><div class="top-actions"><button class="icon-btn" aria-label="Notificações" title="Notificações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></button><button class="secondary auth-button" id="authButton">Entrar</button><span class="avatar">MC</span></div></header>
       <div class="content">
         <section class="view active" id="home">
           <div class="page-head"><div><div class="eyebrow">Segunda-feira, 07 de dezembro de 2026</div><h1>Bom dia, Marina</h1><p class="sub">Aqui está o resumo do seu workspace hoje.</p></div><div class="page-actions"><button class="secondary" data-go="documents"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>Adicionar documento</button><button class="primary" data-go="chat"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3.5-.8L4 20l1.8-3.4A7.2 7.2 0 0 1 4.5 12 7.5 7.5 0 0 1 12 4.5a7.5 7.5 0 0 1 8 7Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>Nova conversa</button></div></div>
@@ -252,7 +253,7 @@
           <div class="two-col"><div class="card section-card"><div class="section-head"><h2>Atividade recente</h2><a href="#" data-go="documents">Ver tudo</a></div><div class="activity"><div class="activity-row"><span class="activity-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><div><p><strong>Relatório de resultados Q3.pdf</strong> foi adicionado em Financeiro</p><small>Hoje, 09:42 · Marina Costa</small></div></div><div class="activity-row"><span class="activity-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span><div><p>Novo membro adicionado à área <strong>Operações</strong></p><small>Ontem, 16:18 · Rafael Mendes</small></div></div><div class="activity-row"><span class="activity-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3.5-.8L4 20l1.8-3.4A7.2 7.2 0 0 1 4.5 12 7.5 7.5 0 0 1 12 4.5a7.5 7.5 0 0 1 8 7Z"/></svg></span><div><p>Consulta realizada em <strong>Recursos Humanos</strong></p><small>Ontem, 14:03 · Você</small></div></div></div></div><div class="card section-card"><div class="section-head"><h2>Suas áreas</h2><a href="#" data-go="workspaces">Gerenciar</a></div><div class="workspace-list"><div class="workspace"><span class="workspace-mark" style="background:#e7f5ed;color:#16845b">FI</span><span class="workspace-meta"><strong>Financeiro</strong><span>4 documentos · 8 membros</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span></div><div class="workspace"><span class="workspace-mark" style="background:#fff0e8;color:#c66327">RH</span><span class="workspace-meta"><strong>Recursos Humanos</strong><span>3 documentos · 12 membros</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span></div><div class="workspace"><span class="workspace-mark" style="background:#eeeafe;color:#6954bd">OP</span><span class="workspace-meta"><strong>Operações</strong><span>2 documentos · 6 membros</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span></div></div></div></div>
         </section>
 
-        <section class="view" id="chat"><div class="page-head"><div><div class="eyebrow">Consulta contextual</div><h1>Converse com a IA</h1><p class="sub">Pergunte apenas sobre os documentos das áreas que você pode acessar.</p></div><button class="secondary" id="newChat">+ Nova conversa</button></div><div class="chat-shell"><div class="card chat-list"><div class="chat-list-head"><strong>Conversas recentes</strong><button class="icon-btn" style="width:28px;height:28px" aria-label="Nova conversa">+</button></div><div class="chat-item active"><strong>Política de reembolso</strong><span>Hoje, 10:14</span></div><div class="chat-item"><strong>Metas comerciais Q3</strong><span>Ontem, 15:40</span></div><div class="chat-item"><strong>Benefícios e férias</strong><span>05 dez, 09:12</span></div></div><div class="card chat-panel"><div class="chat-head"><div><strong>Política de reembolso</strong><small>Áreas consultadas: Financeiro, Comercial</small></div><span class="tag amber">Provedor pendente</span></div><div class="chat-body" id="chatBody"><div class="message"><span class="message-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17.5a6 6 0 1 1 9.5-7.3A4.5 4.5 0 0 1 17 19H8.5a3.5 3.5 0 0 1-1.5-1.5Z"/><path d="M12 8.5v6M9 11.5h6"/></svg></span><div class="bubble">Olá! Esta é a área de consultas da sua empresa. Quando o provedor RAG estiver conectado, minhas respostas trarão somente informações encontradas nos documentos autorizados, com suas respectivas fontes.</div></div><div class="message user"><span class="message-avatar">MC</span><div class="bubble">Qual é o prazo para solicitar reembolso de uma despesa?</div></div><div class="message"><span class="message-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div class="bubble"><strong>Integração ainda não configurada</strong><br/>Não posso responder com segurança sem consultar os documentos autorizados. Configure o provedor RAG em <button data-go="integration" style="border:0;background:none;color:var(--blue);padding:0;font-weight:700">Integração de IA</button> para habilitar esta consulta.<div class="sources"><span class="source">Nenhuma fonte recuperada</span></div></div></div></div><div class="chat-composer"><p class="composer-note">As respostas devem citar apenas fontes retornadas pelo provedor RAG. Não compartilhe dados sensíveis desnecessários.</p><div class="composer"><textarea id="question" placeholder="Pergunte sobre seus documentos..." aria-label="Pergunte sobre seus documentos"></textarea><button class="primary" id="sendQuestion" aria-label="Enviar pergunta"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 4 16 8-16 8 3-8-3-8ZM7 12h13"/></svg></button></div></div></div></div></section>
+        <section class="view" id="chat"><div class="page-head"><div><div class="eyebrow">Consulta contextual</div><h1>Converse com a IA</h1><p class="sub">Pergunte apenas sobre os documentos das áreas que você pode acessar.</p></div><button class="secondary" id="newChat">+ Nova conversa</button></div><div class="chat-shell"><div class="card chat-list"><div class="chat-list-head"><strong>Conversas recentes</strong><button class="icon-btn" style="width:28px;height:28px" aria-label="Nova conversa">+</button></div><div class="chat-item active"><strong>Política de reembolso</strong><span>Hoje, 10:14</span></div><div class="chat-item"><strong>Metas comerciais Q3</strong><span>Ontem, 15:40</span></div><div class="chat-item"><strong>Benefícios e férias</strong><span>05 dez, 09:12</span></div></div><div class="card chat-panel"><div class="chat-head"><div><strong>Política de reembolso</strong><small>Selecione a área para consultar os documentos autorizados.</small></div><select class="select" id="chatWorkspace" aria-label="Área da consulta" style="max-width:190px"></select><span class="tag amber">Provedor pendente</span></div><div class="chat-body" id="chatBody"><div class="message"><span class="message-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17.5a6 6 0 1 1 9.5-7.3A4.5 4.5 0 0 1 17 19H8.5a3.5 3.5 0 0 1-1.5-1.5Z"/><path d="M12 8.5v6M9 11.5h6"/></svg></span><div class="bubble">Olá! Selecione uma área e faça uma pergunta. A resposta será buscada no AnythingLLM e trará as fontes retornadas.</div></div></div><div class="chat-composer"><p class="composer-note">As respostas devem citar apenas fontes retornadas pelo provedor RAG. Não compartilhe dados sensíveis desnecessários.</p><div class="composer"><textarea id="question" placeholder="Pergunte sobre seus documentos..." aria-label="Pergunte sobre seus documentos"></textarea><button class="primary" id="sendQuestion" aria-label="Enviar pergunta"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 4 16 8-16 8 3-8-3-8ZM7 12h13"/></svg></button></div></div></div></div></section>
 
         <section class="view" id="documents"><div class="page-head"><div><div class="eyebrow">Base de conhecimento</div><h1>Documentos</h1><p class="sub">Arquivos privados, organizados por área e visíveis somente a membros autorizados.</p></div><button class="primary" id="uploadBtn"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Enviar documento</button></div><div class="toolbar"><div class="searchbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><input id="docSearch" placeholder="Buscar documento..." aria-label="Buscar documento" /></div><select class="select" id="areaFilter" aria-label="Filtrar por área"><option value="all">Todas as áreas</option><option>Financeiro</option><option>Recursos Humanos</option><option>Operações</option><option>Comercial</option><option>Tecnologia</option></select><select class="select" aria-label="Filtrar por status"><option>Todos os status</option><option>Disponível</option><option>Processando</option><option>Erro</option></select></div><div class="card table-wrap"><table><thead><tr><th>Documento</th><th>Área</th><th>Enviado por</th><th>Atualizado em</th><th>Status</th><th></th></tr></thead><tbody id="docRows"><tr data-area="Financeiro"><td><div class="doc-name"><span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><span><strong>Relatório de resultados Q3.pdf</strong><span>PDF · 2,4 MB</span></span></div></td><td>Financeiro</td><td>Marina Costa</td><td>07 dez 2026</td><td><span class="tag green">Disponível</span></td><td><div class="row-actions"><button title="Mais opções" aria-label="Mais opções">•••</button></div></td></tr><tr data-area="Recursos Humanos"><td><div class="doc-name"><span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><span><strong>Política de férias e ausências.docx</strong><span>DOCX · 784 KB</span></span></div></td><td>Recursos Humanos</td><td>Rafael Mendes</td><td>05 dez 2026</td><td><span class="tag green">Disponível</span></td><td><div class="row-actions"><button title="Mais opções" aria-label="Mais opções">•••</button></div></td></tr><tr data-area="Operações"><td><div class="doc-name"><span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><span><strong>Manual de operação das lojas.pdf</strong><span>PDF · 8,1 MB</span></span></div></td><td>Operações</td><td>Ana Souza</td><td>03 dez 2026</td><td><span class="tag amber">Processando</span></td><td><div class="row-actions"><button title="Mais opções" aria-label="Mais opções">•••</button></div></td></tr><tr data-area="Comercial"><td><div class="doc-name"><span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><span><strong>Playbook de vendas 2026.pdf</strong><span>PDF · 4,6 MB</span></span></div></td><td>Comercial</td><td>Marina Costa</td><td>29 nov 2026</td><td><span class="tag green">Disponível</span></td><td><div class="row-actions"><button title="Mais opções" aria-label="Mais opções">•••</button></div></td></tr><tr data-area="Tecnologia"><td><div class="doc-name"><span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><span><strong>Guia de acesso aos sistemas.txt</strong><span>TXT · 12 KB</span></span></div></td><td>Tecnologia</td><td>Lucas Lima</td><td>26 nov 2026</td><td><span class="tag red">Erro</span></td><td><div class="row-actions"><button title="Mais opções" aria-label="Mais opções">•••</button></div></td></tr></tbody></table></div></section>
 
@@ -264,7 +265,7 @@
       </div>
     </main>
   </div>
-  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">Adicionar documento</h2><button id="closeModal" aria-label="Fechar">✕</button></div><p class="sub" id="modalIntro">O arquivo ficará pendente até ser processado no armazenamento privado.</p><form id="uploadForm"><label>Arquivo<input class="input" type="file" id="fileInput" accept=".pdf,.docx,.txt" required /></label><label>Área de trabalho<select class="select" style="width:100%;margin-top:6px" required><option>Financeiro</option><option>Recursos Humanos</option><option>Operações</option><option>Comercial</option><option>Tecnologia</option></select></label><label>Categoria<input class="input" placeholder="Ex.: Política, relatório, manual" /></label><div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancelar</button><button type="submit" class="primary">Enviar para processamento</button></div></form></div></div><div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">Adicionar documento</h2><button id="closeModal" aria-label="Fechar">✕</button></div><p class="sub" id="modalIntro">O arquivo ficará pendente até ser processado no armazenamento privado.</p><form id="uploadForm"><label>Arquivo<input class="input" type="file" id="fileInput" accept=".pdf,.docx,.txt" required /></label><label>Área de trabalho<select class="select" id="docWorkspace" style="width:100%;margin-top:6px" required></select></label><label>Categoria<input class="input" id="docCategory" placeholder="Ex.: Política, relatório, manual" /></label><div class="user-form-error" id="docFormError" hidden></div><div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancelar</button><button type="submit" class="primary" id="sendDocument">Enviar para processamento</button></div></form></div></div><div class="toast" id="toast" role="status"></div>
   <script>
     const views = [...document.querySelectorAll('.view')]; const nav = [...document.querySelectorAll('[data-view]')]; const crumb = document.getElementById('crumbTitle');
     const titles = {home:'Visão geral',chat:'Conversar com a IA',documents:'Documentos',workspaces:'Áreas de trabalho',users:'Usuários e permissões',integration:'Integração de IA'};
@@ -274,11 +275,96 @@
     const modal=document.getElementById('modalBackdrop'); const toast=document.getElementById('toast'); function openModal(){modal.classList.add('open');document.getElementById('fileInput').focus()} function closeModal(){modal.classList.remove('open')}
     document.getElementById('uploadBtn').addEventListener('click',openModal); document.getElementById('closeModal').addEventListener('click',closeModal); document.getElementById('cancelModal').addEventListener('click',closeModal); modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
     function showToast(message){toast.textContent=message;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),3600)}
-    document.getElementById('uploadForm').addEventListener('submit',e=>{e.preventDefault();const f=document.getElementById('fileInput').files[0]; if(!f)return; closeModal();showToast('Upload preparado. Conecte o Supabase para persistir o arquivo com segurança.');e.target.reset()});
+    document.getElementById('uploadForm').addEventListener('submit',e=>e.preventDefault());
     document.getElementById('docSearch').addEventListener('input',filterDocs);document.getElementById('areaFilter').addEventListener('change',filterDocs); function filterDocs(){const q=document.getElementById('docSearch').value.toLowerCase(),area=document.getElementById('areaFilter').value;document.querySelectorAll('#docRows tr').forEach(row=>{row.style.display=(!q||row.textContent.toLowerCase().includes(q))&&(area==='all'||row.dataset.area===area)?'':'none'})}
-    document.getElementById('sendQuestion').addEventListener('click',sendQuestion); document.getElementById('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendQuestion()}}); function sendQuestion(){const input=document.getElementById('question'),value=input.value.trim();if(!value){showToast('Escreva uma pergunta antes de enviar.');return}const body=document.getElementById('chatBody');const msg=document.createElement('div');msg.className='message user';msg.innerHTML='<span class="message-avatar">MC</span><div class="bubble"></div>';msg.querySelector('.bubble').textContent=value;body.appendChild(msg);input.value='';setTimeout(()=>{const reply=document.createElement('div');reply.className='message';reply.innerHTML='<span class="message-avatar">⌁</span><div class="bubble"><strong>Consulta indisponível neste ambiente</strong><br/>A integração RAG ainda não está configurada. Não vou inventar uma resposta nem fontes. Um administrador pode habilitar o provedor em <button data-go="integration" style="border:0;background:none;color:var(--blue);padding:0;font-weight:700">Integração de IA</button>.</div>';body.appendChild(reply);reply.querySelector('[data-go]').addEventListener('click',()=>go('integration'));body.scrollTop=body.scrollHeight},450)}
+    document.getElementById('sendQuestion').addEventListener('click',sendQuestion); document.getElementById('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendQuestion()}}); function addChatMessage(role,text,sources=[]){const body=document.getElementById('chatBody'),msg=document.createElement('div');msg.className=`message ${role==='user'?'user':''}`;const avatar=document.createElement('span');avatar.className='message-avatar';avatar.textContent=role==='user'?'TH':'⌁';const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;if(sources.length){const sourceWrap=document.createElement('div');sourceWrap.className='sources';sources.slice(0,6).forEach(source=>{const item=document.createElement('span');item.className='source';item.textContent=source.title||source.name||'Fonte recuperada';sourceWrap.appendChild(item)});bubble.appendChild(sourceWrap)}msg.append(avatar,bubble);body.appendChild(msg);body.scrollTop=body.scrollHeight} async function sendQuestion(){const input=document.getElementById('question'),value=input.value.trim(),client=window.llmSupabaseClient;if(!value){showToast('Escreva uma pergunta antes de enviar.');return}const session=client?(await client.auth.getSession()).data.session:null;if(!session){window.llmOpenAuth?.();return}const workspaceId=document.getElementById('chatWorkspace').value;if(!workspaceId){showToast('Selecione uma área de trabalho.');return}addChatMessage('user',value);input.value='';const reply=document.createElement('div');reply.className='message';reply.innerHTML='<span class="message-avatar">⌁</span><div class="bubble">Consultando os documentos autorizados...</div>';document.getElementById('chatBody').appendChild(reply);const response=await fetch('https://fbrtslofnlogfszlpwfi.supabase.co/functions/v1/rag-chat',{method:'POST',headers:{Authorization:`Bearer ${session.access_token}`,apikey:'sb_publishable_Hl4Sp5Gbye_wsx4btSI7Vg_YBL5dGJ2','Content-Type':'application/json'},body:JSON.stringify({message:value,workspace_id:workspaceId})});const body=await response.json().catch(()=>({}));reply.remove();if(!response.ok){addChatMessage('assistant',body.error||'Não foi possível consultar o provedor RAG.');return}addChatMessage('assistant',body.answer||'Não foi encontrada uma resposta.',body.sources||[])}
     document.getElementById('newChat').addEventListener('click',()=>{document.getElementById('chatBody').innerHTML='<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8 8 0 0 1-3.5-.8L4 20l1.8-3.4A7.2 7.2 0 0 1 4.5 12 7.5 7.5 0 0 1 12 4.5a7.5 7.5 0 0 1 8 7Z"/></svg><strong>Nova conversa</strong><span>Selecione uma área e faça sua primeira pergunta.</span></div>';showToast('Nova conversa iniciada.')});
-    document.getElementById('saveIntegration').addEventListener('click',()=>showToast('Configuração bloqueada: defina as variáveis no servidor.')); document.getElementById('newWorkspace').addEventListener('click',()=>showToast('Criação de áreas requer uma sessão autenticada.'));
+    document.getElementById('saveIntegration').addEventListener('click',()=>showToast('Configuração bloqueada: defina as variáveis no servidor.'));
+  </script>
+  <script>
+    (() => {
+      const documentsView = document.getElementById('documents');
+      const rows = document.getElementById('docRows');
+      const uploadForm = document.getElementById('uploadForm');
+      if (!documentsView || !rows || !uploadForm) return;
+      const SUPABASE_URL = 'https://fbrtslofnlogfszlpwfi.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Hl4Sp5Gbye_wsx4btSI7Vg_YBL5dGJ2';
+      const apiUrl = `${SUPABASE_URL}/functions/v1/admin-workspaces`;
+      const session = async () => { const client = window.llmSupabaseClient; return client ? (await client.auth.getSession()).data.session : null; };
+      const show = (message) => { if (typeof showToast === 'function') showToast(message); };
+      const formatSize = (bytes) => { if (!bytes) return '0 KB'; const units = ['B', 'KB', 'MB', 'GB']; const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1); return `${(bytes / Math.pow(1024, index)).toFixed(index ? 1 : 0)} ${units[index]}`; };
+      const statusLabel = { pending: ['Processando', 'amber'], processing: ['Processando', 'amber'], available: ['Disponível', 'green'], error: ['Erro', 'red'], archived: ['Arquivado', 'blue'] };
+      const fileLabel = (name) => (name.split('.').pop() || 'arquivo').toUpperCase();
+      const renderAreaFilter = () => {
+        const filter = document.getElementById('areaFilter');
+        if (!filter || !Array.isArray(window.llmWorkspaces) || !window.llmWorkspaces.length) return;
+        filter.replaceChildren(new Option('Todas as áreas', 'all'), ...window.llmWorkspaces.map((workspace) => new Option(workspace.name, workspace.name)));
+      };
+      const renderWorkspaceChoices = () => {
+        const select = document.getElementById('docWorkspace');
+        if (!select) return;
+        const workspaces = window.llmWorkspaces || [];
+        select.replaceChildren(...workspaces.map((workspace) => new Option(workspace.name, workspace.id)));
+      };
+      const renderDocuments = (documents) => {
+        rows.replaceChildren(...documents.map((document) => {
+          const row = document.createElement('tr');
+          row.dataset.area = document.workspace_name || '';
+          const [label, color] = statusLabel[document.status] || ['Pendente', 'amber'];
+          row.innerHTML = `<td><div class="doc-name"><span class="file-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></svg></span><span><strong></strong><span>${fileLabel(document.name)} · ${formatSize(document.size_bytes)}</span></span></div></td><td></td><td>Administrador</td><td>${new Date(document.created_at).toLocaleDateString('pt-BR')}</td><td><span class="tag ${color}">${label}</span></td><td><div class="row-actions"><button type="button" data-doc-action="download" ${document.url ? '' : 'disabled'}>Baixar</button><button type="button" data-doc-action="delete" class="danger-text">Excluir</button></div></td>`;
+          row.querySelector('strong').textContent = document.name;
+          row.children[1].textContent = document.workspace_name || 'Sem área';
+          row.dataset.document = JSON.stringify(document);
+          return row;
+        }));
+        filterDocs?.();
+      };
+      const filterDocs = () => {
+        const q = (document.getElementById('docSearch')?.value || '').toLowerCase();
+        const area = document.getElementById('areaFilter')?.value || 'all';
+        rows.querySelectorAll('tr').forEach((row) => { row.style.display = (!q || row.textContent.toLowerCase().includes(q)) && (area === 'all' || row.dataset.area === area) ? '' : 'none'; });
+      };
+      window.llmLoadDocuments = async () => {
+        const activeSession = await session();
+        if (!activeSession) return;
+        renderAreaFilter();
+        const response = await fetch(`${apiUrl}?documents=all`, { headers: { Authorization: `Bearer ${activeSession.access_token}`, apikey: SUPABASE_PUBLISHABLE_KEY } });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) return show(body.error || 'Não foi possível carregar os documentos.');
+        renderDocuments(body.documents || []);
+      };
+      document.getElementById('uploadBtn')?.addEventListener('click', renderWorkspaceChoices);
+      uploadForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const activeSession = await session();
+        if (!activeSession) { window.llmOpenAuth?.(); return; }
+        const file = document.getElementById('fileInput').files[0];
+        const workspaceId = document.getElementById('docWorkspace').value;
+        const errorBox = document.getElementById('docFormError');
+        if (!file || !workspaceId) { errorBox.textContent = 'Selecione o arquivo e a área.'; errorBox.hidden = false; return; }
+        const form = new FormData(); form.append('workspace_id', workspaceId); form.append('category', document.getElementById('docCategory').value.trim()); form.append('file', file);
+        const button = document.getElementById('sendDocument'); button.disabled = true; button.textContent = 'Enviando...'; errorBox.hidden = true;
+        const response = await fetch(apiUrl, { method: 'POST', headers: { Authorization: `Bearer ${activeSession.access_token}`, apikey: SUPABASE_PUBLISHABLE_KEY }, body: form });
+        const body = await response.json().catch(() => ({}));
+        button.disabled = false; button.textContent = 'Enviar para processamento';
+        if (!response.ok) { errorBox.textContent = body.error || 'Não foi possível enviar o documento.'; errorBox.hidden = false; return; }
+        closeModal(); show(body.message || 'Documento enviado.'); uploadForm.reset(); await window.llmLoadDocuments();
+      });
+      rows.addEventListener('click', async (event) => {
+        const button = event.target.closest('[data-doc-action]'); const row = event.target.closest('tr'); if (!button || !row) return;
+        const item = JSON.parse(row.dataset.document || '{}');
+        if (button.dataset.docAction === 'download' && item.url) return window.open(item.url, '_blank', 'noopener');
+        if (button.dataset.docAction !== 'delete' || !window.confirm(`Excluir ${item.name}?`)) return;
+        const activeSession = await session(); if (!activeSession) { window.llmOpenAuth?.(); return; }
+        const response = await fetch(apiUrl, { method: 'DELETE', headers: { Authorization: `Bearer ${activeSession.access_token}`, apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ document_id: item.id }) });
+        const body = await response.json().catch(() => ({})); if (!response.ok) return show(body.error || 'Não foi possível excluir o documento.');
+        show(body.message || 'Documento excluído.'); await window.llmLoadDocuments();
+      });
+      document.getElementById('docSearch')?.addEventListener('input', filterDocs);
+      document.getElementById('areaFilter')?.addEventListener('change', filterDocs);
+      window.addEventListener('supabase-ready', () => { const client = window.llmSupabaseClient; client?.auth.onAuthStateChange((_event, activeSession) => { if (activeSession) setTimeout(window.llmLoadDocuments, 0); }); window.llmLoadDocuments(); });
+      window.llmLoadDocuments();
+    })();
   </script>
   <script>
     (() => {
@@ -367,8 +453,8 @@
   </script>
   <script type="module">
     (() => {
-      const SUPABASE_URL = 'https://vyqurtjjnzvqxluzafej.supabase.co';
-      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xj-YcvtQR-jTmyhZ3DRWWA_AbyJyYZW';
+      const SUPABASE_URL = 'https://fbrtslofnlogfszlpwfi.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Hl4Sp5Gbye_wsx4btSI7Vg_YBL5dGJ2';
       const status = document.createElement('div');
       status.id = 'dbConnectionStatus';
       status.className = 'db-status';
@@ -394,6 +480,8 @@
       };
       const renderWorkspaces = (workspaces) => {
         window.llmWorkspaces = workspaces;
+        const chatWorkspace = document.getElementById('chatWorkspace');
+        if (chatWorkspace) chatWorkspace.replaceChildren(...workspaces.map((workspace) => new Option(workspace.name, workspace.id)));
         const homeList = document.querySelector('.workspace-list');
         if (homeList) {
           homeList.replaceChildren(...workspaces.slice(0, 3).map((workspace, index) => {
@@ -416,6 +504,7 @@
           grid.replaceChildren(...workspaces.map((workspace, index) => {
             const card = document.createElement('div');
             card.className = 'card workspace-card';
+            card.dataset.workspaceId = workspace.id;
             card.append(mark(workspace.name, index));
             const title = document.createElement('strong');
             title.textContent = workspace.name;
@@ -423,11 +512,14 @@
             description.textContent = workspace.description || 'Área corporativa';
             const footer = document.createElement('footer');
             const docs = document.createElement('span');
-            docs.textContent = 'Documentos ainda não enviados';
+            docs.textContent = Number.isFinite(workspace.documents) ? `${workspace.documents} documento${workspace.documents === 1 ? '' : 's'}` : 'Documentos a configurar';
             const members = document.createElement('span');
-            members.textContent = 'Acessos a configurar';
+            members.textContent = Number.isFinite(workspace.members) ? `${workspace.members} membro${workspace.members === 1 ? '' : 's'}` : 'Acessos a configurar';
             footer.append(docs, members);
-            card.append(title, description, footer);
+            const actions = document.createElement('div');
+            actions.className = 'workspace-actions';
+            actions.innerHTML = '<button type="button" class="workspace-action" data-workspace-action="edit">Editar</button><button type="button" class="workspace-action upload" data-workspace-action="upload">Subir docs</button>';
+            card.append(title, description, footer, actions);
             return card;
           }));
         }
@@ -436,6 +528,7 @@
         const adminStat = document.querySelectorAll('#admin .admin-kpi')[1]?.querySelector('strong');
         if (adminStat) adminStat.textContent = String(workspaces.length);
       };
+      window.llmRenderWorkspaces = renderWorkspaces;
 
       import('https://esm.sh/@supabase/supabase-js@2')
         .then(({ createClient }) => {
@@ -469,17 +562,185 @@
   </script>
   <script>
     (() => {
+      const workspaceView = document.getElementById('workspaces');
+      const workspaceGrid = workspaceView?.querySelector('.workspace-grid');
+      const newWorkspaceButton = document.getElementById('newWorkspace');
+      if (!workspaceView || !workspaceGrid || !newWorkspaceButton) return;
+      const SUPABASE_URL = 'https://fbrtslofnlogfszlpwfi.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Hl4Sp5Gbye_wsx4btSI7Vg_YBL5dGJ2';
+      const apiUrl = `${SUPABASE_URL}/functions/v1/admin-workspaces`;
+      let currentWorkspace = null;
+      let modalMode = 'edit';
+      const modal = document.createElement('div');
+      modal.className = 'modal-backdrop';
+      modal.id = 'workspaceModalBackdrop';
+      modal.innerHTML = `
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="workspaceModalTitle">
+          <div class="modal-head"><h2 id="workspaceModalTitle">Editar área</h2><button type="button" id="closeWorkspaceModal" aria-label="Fechar">✕</button></div>
+          <p class="sub" id="workspaceModalIntro">Atualize o nome e a descrição desta área.</p>
+          <form id="workspaceForm">
+            <label>Nome da área<input class="input" id="workspaceName" required placeholder="Ex.: Financeiro" /></label>
+            <label>Descrição<textarea class="input" id="workspaceDescription" rows="3" placeholder="Que tipo de conteúdo fica nesta área?"></textarea></label>
+            <div class="user-form-error" id="workspaceFormError" hidden></div>
+            <div class="modal-actions"><button type="button" class="danger" id="deleteWorkspace">Excluir área</button><span style="flex:1"></span><button type="button" class="secondary" id="cancelWorkspaceModal">Cancelar</button><button type="submit" class="primary" id="saveWorkspace">Salvar alterações</button></div>
+          </form>
+          <form id="workspaceUploadForm" hidden>
+            <label>Arquivo<input class="input" type="file" id="workspaceFile" accept=".pdf,.docx,.txt" required /></label>
+            <label>Categoria<input class="input" id="workspaceCategory" placeholder="Ex.: Política, relatório, manual" /></label>
+            <div class="user-form-error" id="workspaceUploadError" hidden></div>
+            <div class="modal-actions"><button type="button" class="secondary" id="cancelWorkspaceUpload">Cancelar</button><button type="submit" class="primary" id="sendWorkspaceFile">Enviar documento</button></div>
+          </form>
+        </div>`;
+      document.body.append(modal);
+
+      const close = () => { modal.classList.remove('open'); currentWorkspace = null; };
+      const session = async () => {
+        const client = window.llmSupabaseClient;
+        return client ? (await client.auth.getSession()).data.session : null;
+      };
+      const requireAdmin = async () => {
+        const activeSession = await session();
+        if (!activeSession) { window.llmOpenAuth?.(); return null; }
+        return activeSession;
+      };
+      const show = (message) => { if (typeof showToast === 'function') showToast(message); };
+      const setMode = (mode, workspace = null) => {
+        modalMode = mode;
+        currentWorkspace = workspace;
+        const edit = mode === 'edit';
+        document.getElementById('workspaceModalTitle').textContent = edit ? (workspace ? 'Editar área' : 'Nova área') : `Enviar documentos · ${workspace?.name || ''}`;
+        document.getElementById('workspaceModalIntro').textContent = edit ? (workspace ? 'Atualize o nome e a descrição desta área.' : 'Crie uma nova área para separar documentos e acessos.') : 'O arquivo ficará vinculado a esta área e será registrado no banco.';
+        document.getElementById('workspaceForm').hidden = !edit;
+        document.getElementById('workspaceUploadForm').hidden = edit;
+        document.getElementById('deleteWorkspace').hidden = !workspace;
+        document.getElementById('workspaceFormError').hidden = true;
+        document.getElementById('workspaceUploadError').hidden = true;
+        if (edit) { document.getElementById('workspaceName').value = workspace?.name || ''; document.getElementById('workspaceDescription').value = workspace?.description || ''; }
+        else { document.getElementById('workspaceFile').value = ''; document.getElementById('workspaceCategory').value = ''; }
+        modal.classList.add('open');
+        (edit ? document.getElementById('workspaceName') : document.getElementById('workspaceFile')).focus();
+      };
+      const refreshAdminWorkspaces = async () => {
+        const activeSession = await session();
+        if (!activeSession) return;
+        const response = await fetch(apiUrl, { headers: { Authorization: `Bearer ${activeSession.access_token}`, apikey: SUPABASE_PUBLISHABLE_KEY } });
+        const body = await response.json().catch(() => ({}));
+        if (response.ok && body.workspaces && window.llmRenderWorkspaces) window.llmRenderWorkspaces(body.workspaces);
+      };
+
+      newWorkspaceButton.addEventListener('click', async () => { if (await requireAdmin()) setMode('edit'); });
+      document.getElementById('closeWorkspaceModal').addEventListener('click', close);
+      document.getElementById('cancelWorkspaceModal').addEventListener('click', close);
+      document.getElementById('cancelWorkspaceUpload').addEventListener('click', close);
+      modal.addEventListener('click', (event) => { if (event.target === modal) close(); });
+
+      workspaceGrid.addEventListener('click', async (event) => {
+        const action = event.target.closest('[data-workspace-action]');
+        if (!action) return;
+        const card = action.closest('[data-workspace-id]');
+        const workspace = (window.llmWorkspaces || []).find((item) => item.id === card?.dataset.workspaceId);
+        if (!workspace) return;
+        if (!(await requireAdmin())) return;
+        setMode(action.dataset.workspaceAction === 'upload' ? 'upload' : 'edit', workspace);
+      });
+
+      document.getElementById('workspaceForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const activeSession = await requireAdmin();
+        if (!activeSession) return;
+        const payload = { name: document.getElementById('workspaceName').value.trim(), description: document.getElementById('workspaceDescription').value.trim() };
+        const response = await fetch(apiUrl, { method: currentWorkspace ? 'PATCH' : 'POST', headers: { Authorization: `Bearer ${activeSession.access_token}`, apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(currentWorkspace ? { ...payload, id: currentWorkspace.id } : payload) });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) { const box = document.getElementById('workspaceFormError'); box.textContent = body.error || 'Não foi possível salvar a área.'; box.hidden = false; return; }
+        close(); show(body.message || 'Área salva.'); await refreshAdminWorkspaces();
+      });
+
+      document.getElementById('deleteWorkspace').addEventListener('click', async () => {
+        if (!currentWorkspace || !window.confirm(`Excluir a área ${currentWorkspace.name}? Documentos existentes precisam ser removidos antes.`)) return;
+        const activeSession = await requireAdmin();
+        if (!activeSession) return;
+        const response = await fetch(apiUrl, { method: 'DELETE', headers: { Authorization: `Bearer ${activeSession.access_token}`, apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ id: currentWorkspace.id }) });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) { const box = document.getElementById('workspaceFormError'); box.textContent = body.error || 'Não foi possível excluir a área.'; box.hidden = false; return; }
+        close(); show(body.message || 'Área excluída.'); await refreshAdminWorkspaces();
+      });
+
+      document.getElementById('workspaceUploadForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const activeSession = await requireAdmin();
+        if (!activeSession || !currentWorkspace) return;
+        const file = document.getElementById('workspaceFile').files[0];
+        if (!file) return;
+        const form = new FormData();
+        form.append('workspace_id', currentWorkspace.id); form.append('category', document.getElementById('workspaceCategory').value.trim()); form.append('file', file);
+        const sendButton = document.getElementById('sendWorkspaceFile'); sendButton.disabled = true; sendButton.textContent = 'Enviando...';
+        const response = await fetch(apiUrl, { method: 'POST', headers: { Authorization: `Bearer ${activeSession.access_token}`, apikey: SUPABASE_PUBLISHABLE_KEY }, body: form });
+        const body = await response.json().catch(() => ({}));
+        sendButton.disabled = false; sendButton.textContent = 'Enviar documento';
+        if (!response.ok) { const box = document.getElementById('workspaceUploadError'); box.textContent = body.error || 'Não foi possível enviar o documento.'; box.hidden = false; return; }
+        close(); show(body.message || 'Documento enviado.'); await refreshAdminWorkspaces();
+      });
+
+      window.addEventListener('supabase-ready', () => {
+        const client = window.llmSupabaseClient;
+        if (client) client.auth.onAuthStateChange((_event, activeSession) => { if (activeSession) setTimeout(refreshAdminWorkspaces, 0); });
+        refreshAdminWorkspaces();
+      });
+    })();
+  </script>
+  <script>
+    (() => {
       const usersView = document.getElementById('users');
       const userTable = usersView?.querySelector('table');
       const inviteButton = document.getElementById('inviteBtn');
       if (!usersView || !userTable || !inviteButton) return;
 
-      const SUPABASE_URL = 'https://vyqurtjjnzvqxluzafej.supabase.co';
-      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xj-YcvtQR-jTmyhZ3DRWWA_AbyJyYZW';
+      const SUPABASE_URL = 'https://fbrtslofnlogfszlpwfi.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Hl4Sp5Gbye_wsx4btSI7Vg_YBL5dGJ2';
       const apiUrl = `${SUPABASE_URL}/functions/v1/admin-users`;
       const notice = usersView.querySelector('.notice span');
       const roleLabels = { admin: 'Administrador', manager: 'Gestor', user: 'Usuário' };
       let editingUser = null;
+
+      const authModal = document.createElement('div');
+      authModal.className = 'modal-backdrop';
+      authModal.id = 'authModalBackdrop';
+      authModal.innerHTML = `
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+          <div class="modal-head"><h2 id="authModalTitle">Entrar como administrador</h2><button type="button" id="closeAuthModal" aria-label="Fechar">✕</button></div>
+          <p class="auth-copy">Use seu e-mail e senha para gerenciar usuários, permissões e workspaces. O primeiro administrador é criado pelo Supabase Auth.</p>
+          <form id="authForm">
+            <label>E-mail<input class="input" id="authEmail" type="email" required placeholder="thiago@empresa.com" autocomplete="email" /></label>
+            <label>Senha<input class="input" id="authPassword" type="password" required minlength="8" placeholder="Mínimo de 8 caracteres" autocomplete="current-password" /></label>
+            <div class="user-form-error" id="authFormError" hidden></div>
+            <div class="modal-actions"><span class="auth-copy" style="margin:0;font-size:11px">Peça ao administrador para liberar seu acesso.</span><button type="submit" class="primary" id="authSubmit">Entrar</button></div>
+          </form>
+        </div>`;
+      document.body.append(authModal);
+
+      const openAuthModal = () => { document.getElementById('authFormError').hidden = true; authModal.classList.add('open'); document.getElementById('authEmail').focus(); };
+      const closeAuthModal = () => authModal.classList.remove('open');
+      window.llmOpenAuth = openAuthModal;
+      document.getElementById('closeAuthModal').addEventListener('click', closeAuthModal);
+      authModal.addEventListener('click', (event) => { if (event.target === authModal) closeAuthModal(); });
+
+      const syncAuthUI = (session) => {
+        const button = document.getElementById('authButton');
+        const avatar = document.querySelector('.top-actions .avatar');
+        const chip = document.querySelector('.sidebar-foot .user-chip');
+        const user = session?.user;
+        const name = user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Administrador';
+        const initials = name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
+        if (button) { button.textContent = session ? 'Sair' : 'Entrar'; button.title = session ? `Sair de ${name}` : 'Entrar como administrador'; }
+        if (avatar) avatar.textContent = initials;
+        if (chip) chip.innerHTML = `<span class="avatar">${initials}</span><span>${name}<small>${session ? 'Administrador conectado' : 'Acesso demonstrativo'}</small></span>`;
+      };
+      document.getElementById('authButton').addEventListener('click', async () => {
+        const client = window.llmSupabaseClient;
+        const { data: { session } = {} } = client ? await client.auth.getSession() : {};
+        if (session) { await client.auth.signOut(); syncAuthUI(null); show('Sessão encerrada.'); }
+        else openAuthModal();
+      });
 
       const modal = document.createElement('div');
       modal.className = 'modal-backdrop';
@@ -540,7 +801,12 @@
         modal.classList.add('open');
         document.getElementById('userFullName').focus();
       };
-      inviteButton.addEventListener('click', () => openModal());
+      inviteButton.addEventListener('click', async () => {
+        const client = window.llmSupabaseClient;
+        const { data: { session } = {} } = client ? await client.auth.getSession() : {};
+        if (!session) { openAuthModal(); return; }
+        openModal();
+      });
       document.getElementById('closeUserModal').addEventListener('click', closeModal);
       document.getElementById('cancelUserModal').addEventListener('click', closeModal);
       modal.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
@@ -550,7 +816,7 @@
         tbody.replaceChildren(...users.map((user) => {
           const row = document.createElement('tr');
           const initials = user.full_name.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
-          row.innerHTML = `<td><div class="doc-name"><span class="avatar">${initials}</span><span><strong></strong><span></span></span></div></td><td><span class="tag blue"></span></td><td></td><td>${user.last_sign_in_at ? 'Último acesso registrado' : 'Convite pendente'}</td><td><span class="tag ${user.status === 'inactive' ? 'amber' : 'green'}">${user.status === 'inactive' ? 'Desativado' : 'Ativo'}</span></td><td><div class="row-actions"><button type="button" data-user-action="edit">Editar</button><button type="button" data-user-action="toggle">${user.status === 'inactive' ? 'Ativar' : 'Desativar'}</button></div></td>`;
+          row.innerHTML = `<td><div class="doc-name"><span class="avatar">${initials}</span><span><strong></strong><span></span></span></div></td><td><span class="tag blue"></span></td><td></td><td>${user.last_sign_in_at ? 'Último acesso registrado' : 'Convite pendente'}</td><td><span class="tag ${user.status === 'inactive' ? 'amber' : 'green'}">${user.status === 'inactive' ? 'Desativado' : 'Ativo'}</span></td><td><div class="row-actions"><button type="button" data-user-action="edit">Editar</button><button type="button" data-user-action="toggle">${user.status === 'inactive' ? 'Ativar' : 'Desativar'}</button><button type="button" data-user-action="delete" class="danger-text">Excluir</button></div></td>`;
           row.querySelector('strong').textContent = user.full_name;
           row.querySelector('.doc-name span span').textContent = user.email || 'E-mail não informado';
           row.querySelector('.tag.blue').textContent = roleLabels[user.role] || user.role;
@@ -564,28 +830,53 @@
         const button = event.target.closest('[data-user-action]');
         const row = event.target.closest('tr');
         if (!button || !row) return;
-        if (button.dataset.userAction === 'demo-edit') return show('Entre com um administrador para editar usuários reais.', 'error');
+        if (button.dataset.userAction === 'demo-edit') return openAuthModal();
         const user = JSON.parse(row.dataset.user || '{}');
         if (button.dataset.userAction === 'edit') openModal(user);
         if (button.dataset.userAction === 'toggle') updateUser({ ...user, active: user.status === 'inactive' });
+        if (button.dataset.userAction === 'delete') deleteUser(user);
       });
 
       const updateUser = async (user) => {
         const client = window.llmSupabaseClient;
         const { data: { session } = {} } = client ? await client.auth.getSession() : {};
-        if (!session) return show('Entre com um administrador para alterar usuários.', 'error');
+        if (!session) { openAuthModal(); return; }
         const response = await fetch(apiUrl, { method: 'PATCH', headers: { Authorization: `Bearer ${session.access_token}`, apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ id: user.id, active: user.active }) });
         const body = await response.json().catch(() => ({}));
         if (!response.ok) return show(body.error || 'Não foi possível atualizar o status.', 'error');
         show('Status do usuário atualizado.'); loadUsers();
       };
 
+      const deleteUser = async (user) => {
+        const client = window.llmSupabaseClient;
+        const { data: { session } = {} } = client ? await client.auth.getSession() : {};
+        if (!session) { openAuthModal(); return; }
+        if (!window.confirm(`Excluir ${user.full_name}? Essa ação remove o acesso e não pode ser desfeita.`)) return;
+        const response = await fetch(apiUrl, { method: 'DELETE', headers: { Authorization: `Bearer ${session.access_token}`, apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ id: user.id }) });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) return show(body.error || 'Não foi possível excluir o usuário.', 'error');
+        show('Usuário excluído.'); loadUsers();
+      };
+
+      document.getElementById('authForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const errorBox = document.getElementById('authFormError');
+        const client = window.llmSupabaseClient;
+        if (!client) { errorBox.textContent = 'Banco ainda conectando. Tente novamente em alguns segundos.'; errorBox.hidden = false; return; }
+        const email = document.getElementById('authEmail').value.trim().toLowerCase();
+        const password = document.getElementById('authPassword').value;
+        errorBox.hidden = true;
+        const { error } = await client.auth.signInWithPassword({ email, password });
+        if (error) { errorBox.textContent = error.message === 'Invalid login credentials' ? 'E-mail ou senha inválidos.' : error.message; errorBox.hidden = false; return; }
+        authModal.classList.remove('open'); show('Login realizado.');
+      });
+
       document.getElementById('userForm').addEventListener('submit', async (event) => {
         event.preventDefault();
         const errorBox = document.getElementById('userFormError');
         const client = window.llmSupabaseClient;
         const { data: { session } = {} } = client ? await client.auth.getSession() : {};
-        if (!session) { errorBox.textContent = 'Entre com um administrador para cadastrar ou editar usuários.'; errorBox.hidden = false; return; }
+        if (!session) { openAuthModal(); return; }
         const payload = { full_name: document.getElementById('userFullName').value.trim(), role: document.getElementById('userRole').value, active: document.getElementById('userActive').value === 'true', can_manage_documents: document.getElementById('userCanManage').checked, workspace_ids: [...document.querySelectorAll('#userWorkspaceChoices input:checked')].map((input) => input.value) };
         if (!editingUser) payload.email = document.getElementById('userEmail').value.trim();
         const response = await fetch(apiUrl, { method: editingUser ? 'PATCH' : 'POST', headers: { Authorization: `Bearer ${session.access_token}`, apikey: SUPABASE_PUBLISHABLE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(editingUser ? { ...payload, id: editingUser.id } : payload) });
@@ -598,7 +889,8 @@
         const client = window.llmSupabaseClient;
         if (!client) return;
         const { data: { session } = {} } = await client.auth.getSession();
-        if (!session) { if (notice) notice.textContent = 'Gestão protegida: entre com uma conta administradora para cadastrar, editar e desativar usuários.'; return; }
+        syncAuthUI(session);
+        if (!session) { if (notice) notice.textContent = 'Clique em Entrar para acessar o administrador. Depois do login, esta lista será carregada do banco.'; return; }
         const response = await fetch(apiUrl, { headers: { Authorization: `Bearer ${session.access_token}`, apikey: SUPABASE_PUBLISHABLE_KEY } });
         const body = await response.json().catch(() => ({}));
         if (!response.ok) { if (notice) notice.textContent = body.error || 'Não foi possível carregar os usuários.'; return; }
@@ -606,11 +898,92 @@
         if (notice) notice.textContent = 'Os usuários são gerenciados no Supabase Auth e suas permissões são aplicadas pelo banco.';
       }
       userTable.querySelectorAll('tbody tr .row-actions button').forEach((button) => {
-        button.textContent = 'Editar';
-        button.dataset.userAction = 'demo-edit';
+        button.remove();
       });
-      window.addEventListener('supabase-ready', loadUsers);
+      userTable.querySelectorAll('tbody tr .row-actions').forEach((actions) => {
+        actions.innerHTML = '<button type="button" data-user-action="demo-edit">Editar</button><button type="button" data-user-action="demo-edit">Desativar</button><button type="button" data-user-action="demo-edit" class="danger-text">Excluir</button>';
+      });
+      window.addEventListener('supabase-ready', () => {
+        const client = window.llmSupabaseClient;
+        if (client) client.auth.onAuthStateChange((_event, session) => { syncAuthUI(session); setTimeout(loadUsers, 0); });
+        loadUsers();
+      });
       loadUsers();
+    })();
+  </script>
+  <script>
+    (() => {
+      const integration = document.getElementById('integration');
+      if (!integration) return;
+      const style = document.createElement('style');
+      style.textContent = `
+        .strategy { margin-top:18px; display:grid; gap:16px; }
+        .strategy-head { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; flex-wrap:wrap; }
+        .strategy-head h2 { margin:0 0 6px; font-size:18px; }
+        .strategy-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+        .strategy-card { padding:16px; min-height:145px; }
+        .strategy-card h3 { margin:0 0 7px; font-size:14px; }
+        .strategy-card p { margin:0; color:var(--muted); font-size:12px; line-height:1.5; }
+        .strategy-card footer { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:18px; }
+        .phase-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+        .phase { padding:18px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+        .phase.current { border-color:#c8d8ff; background:#f8faff; }
+        .phase h3 { margin:0 0 9px; font-size:15px; }
+        .phase p { margin:0 0 11px; color:var(--muted); font-size:12px; line-height:1.5; }
+        .phase ul { margin:0; padding-left:18px; color:#526580; font-size:12px; line-height:1.8; }
+        .flow-list { display:grid; gap:9px; }
+        .flow-row { display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid #edf0f5; }
+        .flow-row:last-child { border-bottom:0; }
+        .flow-row strong { display:block; font-size:12px; }
+        .flow-row span { display:block; color:var(--muted); font-size:11px; margin-top:3px; }
+        @media (max-width:900px) { .strategy-grid { grid-template-columns:1fr 1fr; } }
+        @media (max-width:720px) { .strategy-grid,.phase-grid { grid-template-columns:1fr; } .strategy-card { min-height:0; } }
+      `;
+      document.head.append(style);
+      integration.insertAdjacentHTML('beforeend', `
+        <div class="strategy">
+          <div class="card strategy-card">
+            <div class="strategy-head"><div><div class="eyebrow">Plano de execução</div><h2>Fase 1 agora · operação interna</h2><p class="sub">Tudo que precisa estar funcionando para uma equipe de até 20 pessoas antes de vender o SaaS.</p></div><span class="tag blue" id="phaseBadge">Piloto interno</span></div>
+            <div class="strategy-grid" style="margin-top:16px">
+              <article class="card strategy-card"><h3>AnythingLLM · RAG</h3><p>Base de conhecimento privada por área, com resposta fundamentada e fontes.</p><footer><span class="tag amber" data-platform-status="anythingllm">Servidor pendente</span><small>Obrigatório</small></footer></article>
+              <article class="card strategy-card"><h3>Open WebUI</h3><p>Interface opcional de chat privado para o time, protegida por autenticação.</p><footer><span class="tag amber" data-platform-status="openwebui">Opcional</span><small>Fase 1</small></footer></article>
+              <article class="card strategy-card"><h3>n8n · ERP/CRM</h3><p>Fluxos autenticados para atualizar documentos, resumir vendas e triar chamados.</p><footer><span class="tag amber" data-platform-status="n8n">Webhook pendente</span><small>Fase 1</small></footer></article>
+              <article class="card strategy-card"><h3>Tailscale + HTTPS</h3><p>Acesso restrito à rede e aos serviços internos sem expor o painel administrativo.</p><footer><span class="tag amber" data-platform-status="tailscale">Acesso pendente</span><small>Fase 1</small></footer></article>
+              <article class="card strategy-card"><h3>Postgres + RLS</h3><p>Cada consulta passa por organização, usuário e workspace antes de chegar ao RAG.</p><footer><span class="tag green">Protegido</span><small>Ativo no banco</small></footer></article>
+              <article class="card strategy-card"><h3>Uso e limites</h3><p>Contagem mensal por organização preparada para bloquear excesso e controlar custo.</p><footer><span class="tag blue" data-platform-status="billing">Piloto manual</span><small>Preparado</small></footer></article>
+            </div>
+          </div>
+          <div class="phase-grid">
+            <article class="phase current"><h3>Fase 1 · validar dentro de casa</h3><p>Organizar os PDFs, testar perguntas e medir a economia real de tempo.</p><ul><li>PDFs separados por departamento</li><li>Respostas com fontes e sem invenção</li><li>Fluxos ERP/CRM no n8n com auditoria</li><li>Limite piloto de 1.000 mensagens/mês</li></ul></article>
+            <article class="phase"><h3>Fase 2 · transformar em SaaS</h3><p>Ativar clientes sem misturar dados, com marca própria e cobrança.</p><ul><li>Multi-tenant por organização no Supabase</li><li>Frontend white-label e painel do cliente</li><li>Planos com Stripe ou Asaas</li><li>Limites, uso e cancelamento por plano</li></ul></article>
+          </div>
+          <div class="card strategy-card"><div class="strategy-head"><div><h2>Fluxos n8n planejados</h2><p class="sub">Os webhooks devem validar assinatura e organização antes de executar qualquer ação.</p></div><span class="tag amber">Ainda não configurados</span></div><div class="flow-list" id="flowList"><div class="flow-row"><div><strong>ERP → base de conhecimento</strong><span>Atualizar documentos no workspace correto.</span></div><span class="tag amber">Pendente</span></div><div class="flow-row"><div><strong>CRM → resumo comercial</strong><span>Consolidar oportunidades e gerar resumo semanal.</span></div><span class="tag amber">Pendente</span></div><div class="flow-row"><div><strong>Chamado → triagem técnica</strong><span>Consultar Departamento Técnico e encaminhar resposta.</span></div><span class="tag amber">Pendente</span></div><div class="flow-row"><div><strong>Auditoria → relatório mensal</strong><span>Consolidar uso, documentos e ações administrativas.</span></div><span class="tag amber">Pendente</span></div></div></div>
+        </div>`);
+
+      const updateStatus = (kind, configured) => {
+        document.querySelectorAll(`[data-platform-status="${kind}"]`).forEach((badge) => {
+          badge.textContent = configured ? 'Configurado' : (kind === 'billing' ? 'Piloto manual' : 'Pendente');
+          badge.className = `tag ${configured ? 'green' : 'amber'}`;
+        });
+      };
+      const loadStatus = async () => {
+        const client = window.llmSupabaseClient;
+        if (!client) return;
+        const { data: { session } = {} } = await client.auth.getSession();
+        if (!session) return;
+        try {
+          const response = await fetch('https://fbrtslofnlogfszlpwfi.supabase.co/functions/v1/platform-status', { headers: { Authorization: `Bearer ${session.access_token}`, apikey: 'sb_publishable_Hl4Sp5Gbye_wsx4btSI7Vg_YBL5dGJ2' } });
+          if (!response.ok) return;
+          const body = await response.json();
+          Object.entries(body.integrations || {}).forEach(([kind, value]) => updateStatus(kind, Boolean(value.configured)));
+          if (body.plan) document.getElementById('phaseBadge').textContent = `${body.plan.name} · ${Number(body.usage?.message_count || 0)}/${body.plan.monthly_message_limit} mensagens`;
+          if (Array.isArray(body.flows) && body.flows.length) {
+            document.getElementById('flowList').replaceChildren(...body.flows.map((flow) => { const row = document.createElement('div'); row.className = 'flow-row'; row.innerHTML = '<div><strong></strong><span></span></div><span class="tag"></span>'; row.querySelector('strong').textContent = flow.name; row.querySelector('div span').textContent = flow.purpose; const badge = row.querySelector('.tag'); badge.textContent = flow.active ? 'Ativo' : 'Pendente'; badge.className = `tag ${flow.active ? 'green' : 'amber'}`; return row; }));
+          }
+        } catch (error) { console.warn('Platform status unavailable', error); }
+      };
+      window.addEventListener('supabase-ready', loadStatus);
+      loadStatus();
     })();
   </script>
 </body>
@@ -630,3 +1003,5 @@
   </script>
 </body>
 </html>
+
+
